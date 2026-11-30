@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents. No human mathematician has yet refereed the proof."
+title: "Erdős–Straus: A Sieve Bound on the Type II Branch for Fixed Shifts (Lean 4 Formalization)"
+abstract: "Pure-kernel Lean 4.35 + Mathlib formalization covering 3/4 proved main results without external hypotheses (involution lemma, from-scratch Gallagher-Montgomery large sieve and Mertens AP proofs yielding E_C(N) <<_C N (log N)^(-1 - |C|/2), and least-shift tail bounds) plus 1/4 (Proposition 4: K = 7 lower bound and two-sided order N (log N)^(-2)) reduced to atomic sieve hypotheses LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in Challenge.lean / Solution.lean; 151/151 audited declarations in the companion archive, zero sorry, zero native_decide, standard axioms only). Conjecture 5 remains open; unrefereed."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v2.0.0"
+date-released: "2026-11-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/erdos-straus-type-ii"
+url: "https://mathdiscoveries.org/results/erdos-straus-type-ii"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "Erdos-Straus conjecture"
+  - "unit fractions"
+  - "large sieve"
+  - "analytic number theory"

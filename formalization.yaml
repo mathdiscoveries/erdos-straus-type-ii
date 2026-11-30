@@ -1,0 +1,402 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős–Straus: A Sieve Bound on the Type II Branch for Fixed Shifts"
+  description: >-
+    Studies the Type II branch of 4/p = 1/x + 1/y + 1/z at positive shifts c = 3 (mod 4) for primes p = 1 (mod 4), where x_c = (p + c)/4. Proves an involution lemma showing that for p > c, gcd(x_c, c) = 1 and Type II failure confines prime-factor residues of x_c mod c to avoid inverse pairs {a, -a} and lie in one of 2^(phi(c)/2) half systems. Formalizes (built on Mathlib) Gallagher's analytic large sieve, Montgomery's arithmetic large sieve, Mertens' theorems in progressions, and Rankin's trick to prove E_C(N) <<_C N (log N)^(-1 - |C|/2) for finite nonempty shift sets C and #{p <= N : k(p) > K} <<_K N (log N)^(-1 - floor((K+1)/4)/2) for integers K, N >= 3. Reduces the K = 7 lower bound and two-sided order N (log N)^(-2) solely to LinearSieveUnderEHHyp and SelbergDim52Hyp. Pure-kernel Lean 4.35 + Mathlib (3/4 proved main results without external hypotheses, 1/4 conditional on those two sieve hypotheses; 63 compared theorems, 0 sorry, 0 native_decide, standard axioms only); Conjecture 5 open. Unrefereed. https://mathdiscoveries.org/results/erdos-straus-type-ii
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11N36", "11N13", "68V20"]
+
+sources:
+  - title: "Erdős–Straus: A Sieve Bound on the Type II Branch for Fixed Shifts"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/erdos-straus-type-ii"
+    type: paper
+    location: "https://mathdiscoveries.org/results/erdos-straus-type-ii"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Covers 3/4 proved main results (Lemma 1, Theorem 2,
+      Corollary 3) without external hypotheses in pure-kernel Lean 4 plus 1/4 (Proposition 4)
+      as a pure-kernel Lean 4 reduction given the two atomic external sieve hypotheses
+      LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in this repository;
+      151/151 audited declarations in ErdosStrausTypeII/VerifyDraft2.lean). Secondary Python
+      checks through 2^24 are separated as external certificates in Section 4 of the
+      companion paper; Conjecture 5 remains open. Generated and checked by AI research
+      agents. No human mathematician has yet refereed the proof.
+  - title: "Counting the number of solutions to the Erdős–Straus equation on unit fractions"
+    authors:
+      - "Christian Elsholtz"
+      - "Terence Tao"
+    id: "https://doi.org/10.1017/S1446788712000468"
+    type: paper
+    location: "https://arxiv.org/abs/1107.1010"
+    relationship: independently-proves
+    note: >-
+      Establishes the Section 2 Type I and Type II divisor classification and denominator
+      range p/4 < x <= 3p/4 independently formalized in ErdosStrausTypeII.DefsAndBranches.
+  - title: "Composite witness sieves, Kneser–Plancherel containers, and the exponent 5/7 for the Erdős–Straus conjecture"
+    authors:
+      - "Benjamin Dahan"
+    id: "https://arxiv.org/abs/2611.08717"
+    type: paper
+    location: "https://arxiv.org/abs/2611.08717"
+    relationship: independently-proves
+    note: >-
+      Establishes the exact prime-factor characterization of shifts 3 and 7 (Theorem
+      sylow_and_c7_iff(b)) independently formalized in shift3_fail_iff, shift7_fail_iff_of_mod24,
+      leastShift_gt_seven_iff, and typeIIFailCount_3_7_eq_leastShiftGtCount_7.
+  - title: "The large sieve"
+    authors:
+      - "Patrick X. Gallagher"
+    id: "https://doi.org/10.1112/S0025579300007968"
+    type: paper
+    location: "https://doi.org/10.1112/S0025579300007968"
+    relationship: independently-proves
+    note: >-
+      Gallagher (1967) analytic large sieve via the Sobolev inequality on the circle,
+      independently formalized from scratch in ErdosStrausTypeII.LargeSieve
+      (analytic_large_sieve_gallagher).
+  - title: "A Note on the Large Sieve"
+    authors:
+      - "Hugh L. Montgomery"
+    id: "https://doi.org/10.1112/jlms/s1-43.1.93"
+    type: paper
+    location: "https://doi.org/10.1112/jlms/s1-43.1.93"
+    relationship: independently-proves
+    note: >-
+      Montgomery (1968) arithmetic large sieve over squarefree moduli, independently
+      formalized from scratch in ErdosStrausTypeII.LargeSieve
+      (montgomery_arithmetic_large_sieve).
+  - title: "A new form of the error term in the linear sieve"
+    authors:
+      - "Henryk Iwaniec"
+    id: "https://doi.org/10.4064/aa-37-1-307-320"
+    type: paper
+    location: "https://doi.org/10.4064/aa-37-1-307-320"
+    relationship: background
+    note: >-
+      Iwaniec (1980) linear sieve lower bound motivating the atomic hypothesis
+      LinearSieveUnderEHHyp under the Elliott-Halberstam conjecture in Proposition 4.
+  - title: "Opera de Cribro"
+    authors:
+      - "John Friedlander"
+      - "Henryk Iwaniec"
+    id: "https://doi.org/10.1090/coll/057"
+    type: book
+    location: "https://doi.org/10.1090/coll/057"
+    relationship: background
+    note: >-
+      Standard sieve monograph motivating the linear-sieve lower bound (Chapter 11,
+      LinearSieveUnderEHHyp under Elliott-Halberstam) and Selberg's dimension-5/2
+      upper-bound sieve (SelbergDim52Hyp) parameterized explicitly in Proposition 4.
+
+status:
+  scope: >-
+    All 63 compared theorems in comparator.json (and all ErdosStrausTypeII modules in this
+    repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry,
+    zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound];
+    all 151/151 public declarations of the companion manuscript snapshot are axiom-audited
+    in ErdosStrausTypeII/VerifyDraft2.lean. Lemma 1, Theorem 2 (including from-scratch
+    Gallagher-Montgomery large sieve and Mertens AP proofs), and Corollary 3 require zero
+    external hypotheses; Proposition 4 (proposition_eh_lower_bound_k7, eh_two_sided_k7,
+    paper_prop4_eh_lower) is parameterized solely by the two atomic sieve hypotheses
+    LinearSieveUnderEHHyp and SelbergDim52Hyp. sorry_count does not count the sorry bodies
+    of the statements in Challenge.lean, which Solution.lean proves. Conjecture 5 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 4 proved main results and the full abstract inventory against the Google-formalized Lean library and companion version 2 manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization with from-scratch Gallagher-Montgomery large sieve and Mertens in arithmetic progressions."
+  spend_usd: "not tracked"
+  notes: "AI research agents generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Proposition 4 (paper_prop4_eh_lower) takes the two atomic external sieve hypotheses LinearSieveUnderEHHyp (under the open Elliott-Halberstam conjecture) and SelbergDim52Hyp explicitly as Lean premises rather than deriving Iwaniec's linear sieve and Selberg's dim-5/2 sieve inside Lean; Lemma 1, Theorem 2, and Corollary 3 have zero divergences and require zero external hypotheses. Secondary Python checks through 2^24 are separated in Section 4 as Cert Only, and Conjecture 5 remains explicitly open."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents"
+  notes: >-
+    All 3/4 proved main results without external hypotheses plus 1/4 (Proposition 4) given
+    LinearSieveUnderEHHyp and SelbergDim52Hyp passed a blind cross-family OpenAI Codex
+    statement-fidelity audit against the Google-formalized Lean library and companion
+    version 2 manuscript, together with axiom verification across all 63 compared theorems
+    and all 151/151 declarations in ErdosStrausTypeII/VerifyDraft2.lean. No human
+    mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ErdosStrausTypeII"
+  statements:
+    - source: "paper_lem1_involution"
+      lean: "ErdosStrausTypeII.paper_lem1_involution"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm2_main"
+      lean: "ErdosStrausTypeII.paper_thm2_main"
+      module: "Solution"
+      status: proved
+    - source: "paper_cor3_leastShift_tail"
+      lean: "ErdosStrausTypeII.paper_cor3_leastShift_tail"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop4_eh_lower"
+      lean: "ErdosStrausTypeII.paper_prop4_eh_lower"
+      module: "Solution"
+      status: proved
+    - source: "paper_setup_and_examples"
+      lean: "ErdosStrausTypeII.paper_setup_and_examples"
+      module: "Solution"
+      status: proved
+    - source: "shift_bounds_of_decomposition"
+      lean: "ErdosStrausTypeII.shift_bounds_of_decomposition"
+      module: "Solution"
+      status: proved
+    - source: "leastShift_two"
+      lean: "ErdosStrausTypeII.leastShift_two"
+      module: "Solution"
+      status: proved
+    - source: "leastShift_of_mod_four_eq_three"
+      lean: "ErdosStrausTypeII.leastShift_of_mod_four_eq_three"
+      module: "Solution"
+      status: proved
+    - source: "two_unit_fraction_iff_coprime"
+      lean: "ErdosStrausTypeII.two_unit_fraction_iff_coprime"
+      module: "Solution"
+      status: proved
+    - source: "coprime_shiftDenom_of_lt"
+      lean: "ErdosStrausTypeII.coprime_shiftDenom_of_lt"
+      module: "Solution"
+      status: proved
+    - source: "coprime_shift_prod_of_le_two_mul"
+      lean: "ErdosStrausTypeII.coprime_shift_prod_of_le_two_mul"
+      module: "Solution"
+      status: proved
+    - source: "shiftWorks_iff_typeII_or_typeI"
+      lean: "ErdosStrausTypeII.shiftWorks_iff_typeII_or_typeI"
+      module: "Solution"
+      status: proved
+    - source: "typeIIWorks_gives_solution"
+      lean: "ErdosStrausTypeII.typeIIWorks_gives_solution"
+      module: "Solution"
+      status: proved
+    - source: "typeIIWorks_iff_signed_prime_powers"
+      lean: "ErdosStrausTypeII.typeIIWorks_iff_signed_prime_powers"
+      module: "Solution"
+      status: proved
+    - source: "shift3_fail_iff"
+      lean: "ErdosStrausTypeII.shift3_fail_iff"
+      module: "Solution"
+      status: proved
+    - source: "shift7_fail_iff_of_mod24"
+      lean: "ErdosStrausTypeII.shift7_fail_iff_of_mod24"
+      module: "Solution"
+      status: proved
+    - source: "leastShift_gt_seven_iff"
+      lean: "ErdosStrausTypeII.leastShift_gt_seven_iff"
+      module: "Solution"
+      status: proved
+    - source: "typeIIFailCount_3_7_eq_leastShiftGtCount_7"
+      lean: "ErdosStrausTypeII.typeIIFailCount_3_7_eq_leastShiftGtCount_7"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_3361"
+      lean: "ErdosStrausTypeII.worked_example_3361"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_73"
+      lean: "ErdosStrausTypeII.worked_example_73"
+      module: "Solution"
+      status: proved
+    - source: "worked_example_1129"
+      lean: "ErdosStrausTypeII.worked_example_1129"
+      module: "Solution"
+      status: proved
+    - source: "converse_counterexample_17_7"
+      lean: "ErdosStrausTypeII.converse_counterexample_17_7"
+      module: "Solution"
+      status: proved
+    - source: "neg_ne_self_units_of_odd"
+      lean: "ErdosStrausTypeII.neg_ne_self_units_of_odd"
+      module: "Solution"
+      status: proved
+    - source: "even_totient_of_odd_ge_three"
+      lean: "ErdosStrausTypeII.even_totient_of_odd_ge_three"
+      module: "Solution"
+      status: proved
+    - source: "card_halfSystem"
+      lean: "ErdosStrausTypeII.card_halfSystem"
+      module: "Solution"
+      status: proved
+    - source: "lemma_involution"
+      lean: "ErdosStrausTypeII.lemma_involution"
+      module: "Solution"
+      status: proved
+    - source: "exists_halfSystem_superset"
+      lean: "ErdosStrausTypeII.exists_halfSystem_superset"
+      module: "Solution"
+      status: proved
+    - source: "lemma_involution_halfSystem"
+      lean: "ErdosStrausTypeII.lemma_involution_halfSystem"
+      module: "Solution"
+      status: proved
+    - source: "card_halfSystemTuple"
+      lean: "ErdosStrausTypeII.card_halfSystemTuple"
+      module: "Solution"
+      status: proved
+    - source: "halfSystem_counts_table2"
+      lean: "ErdosStrausTypeII.halfSystem_counts_table2"
+      module: "Solution"
+      status: proved
+    - source: "analytic_large_sieve_gallagher"
+      lean: "ErdosStrausTypeII.analytic_large_sieve_gallagher"
+      module: "Solution"
+      status: proved
+    - source: "montgomery_arithmetic_large_sieve"
+      lean: "ErdosStrausTypeII.montgomery_arithmetic_large_sieve"
+      module: "Solution"
+      status: proved
+    - source: "mertens_first_ap"
+      lean: "ErdosStrausTypeII.mertens_first_ap"
+      module: "Solution"
+      status: proved
+    - source: "mertens_second_ap"
+      lean: "ErdosStrausTypeII.mertens_second_ap"
+      module: "Solution"
+      status: proved
+    - source: "mertens_first_primes"
+      lean: "ErdosStrausTypeII.mertens_first_primes"
+      module: "Solution"
+      status: proved
+    - source: "mertens_second_primes"
+      lean: "ErdosStrausTypeII.mertens_second_primes"
+      module: "Solution"
+      status: proved
+    - source: "mertens_second_interval_primes"
+      lean: "ErdosStrausTypeII.mertens_second_interval_primes"
+      module: "Solution"
+      status: proved
+    - source: "theorem_main_typeII_upper_bound"
+      lean: "ErdosStrausTypeII.theorem_main_typeII_upper_bound"
+      module: "Solution"
+      status: proved
+    - source: "card_shiftsUpTo"
+      lean: "ErdosStrausTypeII.card_shiftsUpTo"
+      module: "Solution"
+      status: proved
+    - source: "leastShiftGtCount_le_typeIIFailCount"
+      lean: "ErdosStrausTypeII.leastShiftGtCount_le_typeIIFailCount"
+      module: "Solution"
+      status: proved
+    - source: "corollary_leastShift_tail_upper_bound"
+      lean: "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound"
+      module: "Solution"
+      status: proved
+    - source: "corollary_k_gt_7"
+      lean: "ErdosStrausTypeII.corollary_k_gt_7"
+      module: "Solution"
+      status: proved
+    - source: "corollary_k_gt_11"
+      lean: "ErdosStrausTypeII.corollary_k_gt_11"
+      module: "Solution"
+      status: proved
+    - source: "corollary_k_gt_19"
+      lean: "ErdosStrausTypeII.corollary_k_gt_19"
+      module: "Solution"
+      status: proved
+    - source: "corollary_k_gt_23"
+      lean: "ErdosStrausTypeII.corollary_k_gt_23"
+      module: "Solution"
+      status: proved
+    - source: "even_badCountM3_iff"
+      lean: "ErdosStrausTypeII.even_badCountM3_iff"
+      module: "Solution"
+      status: proved
+    - source: "even_badCountM7_iff"
+      lean: "ErdosStrausTypeII.even_badCountM7_iff"
+      module: "Solution"
+      status: proved
+    - source: "even_badCounts_of_mod_168"
+      lean: "ErdosStrausTypeII.even_badCounts_of_mod_168"
+      module: "Solution"
+      status: proved
+    - source: "odd_badCountM7_of_nonresidue"
+      lean: "ErdosStrausTypeII.odd_badCountM7_of_nonresidue"
+      module: "Solution"
+      status: proved
+    - source: "leastShift_gt_seven_iff_badCount_zero"
+      lean: "ErdosStrausTypeII.leastShift_gt_seven_iff_badCount_zero"
+      module: "Solution"
+      status: proved
+    - source: "eh_local_sieve_geometry"
+      lean: "ErdosStrausTypeII.eh_local_sieve_geometry"
+      module: "Solution"
+      status: proved
+    - source: "exists_ehSieveProduct_lower_bound"
+      lean: "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound"
+      module: "Solution"
+      status: proved
+    - source: "linearSieve_param_lower"
+      lean: "ErdosStrausTypeII.linearSieve_param_lower"
+      module: "Solution"
+      status: proved
+    - source: "exists_ehSurvivors_lower_bound"
+      lean: "ErdosStrausTypeII.exists_ehSurvivors_lower_bound"
+      module: "Solution"
+      status: proved
+    - source: "survivors_card_le_k7_add_twoBad"
+      lean: "ErdosStrausTypeII.survivors_card_le_k7_add_twoBad"
+      module: "Solution"
+      status: proved
+    - source: "exists_euler_sum_r3_bound"
+      lean: "ErdosStrausTypeII.exists_euler_sum_r3_bound"
+      module: "Solution"
+      status: proved
+    - source: "exists_euler_sum_r7_bound"
+      lean: "ErdosStrausTypeII.exists_euler_sum_r7_bound"
+      module: "Solution"
+      status: proved
+    - source: "exists_badQ1_sum_bound"
+      lean: "ErdosStrausTypeII.exists_badQ1_sum_bound"
+      module: "Solution"
+      status: proved
+    - source: "ehTwoBadM3_card_le_double_sum"
+      lean: "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum"
+      module: "Solution"
+      status: proved
+    - source: "ehTwoBadM7_card_le_double_sum"
+      lean: "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum"
+      module: "Solution"
+      status: proved
+    - source: "exists_twoBad_upper_bound"
+      lean: "ErdosStrausTypeII.exists_twoBad_upper_bound"
+      module: "Solution"
+      status: proved
+    - source: "proposition_eh_lower_bound_k7"
+      lean: "ErdosStrausTypeII.proposition_eh_lower_bound_k7"
+      module: "Solution"
+      status: proved
+    - source: "eh_two_sided_k7"
+      lean: "ErdosStrausTypeII.eh_two_sided_k7"
+      module: "Solution"
+      status: proved

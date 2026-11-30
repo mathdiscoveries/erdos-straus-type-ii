@@ -1,0 +1,55 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Erd\u0151s\u2013Straus: A Sieve Bound on the Type II Branch for Fixed Shifts (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 3/4 proved main results without external hypotheses (Lemma 1 involution halving, Theorem 2 fixed-shift Type II large-sieve upper bound via from-scratch Gallagher-Montgomery large sieve and Mertens AP proofs, and Corollary 3 least-shift tail bounds) plus 1/4 (Proposition 4 conditional K = 7 lower bound and two-sided order) reduced to atomic sieve hypotheses LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in Challenge.lean / Solution.lean; 151/151 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Secondary Python checks through 2^24 are separated in Section 4 of the companion paper; Conjecture 5 remains open. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "Erdos-Straus conjecture",
+    "unit fractions",
+    "large sieve",
+    "analytic number theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/erdos-straus-type-ii",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1017/S1446788712000468",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300007968",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/jlms/s1-43.1.93",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4064/aa-37-1-307-320",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/coll/057",
+      "relation": "references",
+      "resource_type": "publication-book"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents."
+}
