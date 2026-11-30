@@ -65,5 +65,11 @@
     "ErdosStrausTypeII.exists_twoBad_upper_bound",
     "ErdosStrausTypeII.proposition_eh_lower_bound_k7",
     "ErdosStrausTypeII.eh_two_sided_k7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
   ]
 }
