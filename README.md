@@ -20,3 +20,12 @@ lake build Challenge Solution
 ```
 
 Conjecture 5 (unconditional lower bound for $k(p) > 7$ and sharpness of $1 + |C|/2$ for $|C| \ge 2$) remains open. Secondary finite-range Python checks through $N = 2^{24}$ are separated in Section 4 of the companion manuscript. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **Christian Elsholtz and Terence Tao**, *"Counting the number of solutions to the Erdős–Straus equation on unit fractions"* (`https://doi.org/10.1017/S1446788712000468`) — Establishes the Section 2 Type I and Type II divisor classification and denominator range p/4 < x <= 3p/4 independently formalized in ErdosStrausTypeII.DefsAndBranches.
+- **Benjamin Dahan**, *"Composite witness sieves, Kneser–Plancherel containers, and the exponent 5/7 for the Erdős–Straus conjecture"* (`https://arxiv.org/abs/2611.08717`) — Establishes the exact prime-factor characterization of shifts 3 and 7 (Theorem sylow_and_c7_iff(b)) independently formalized in shift3_fail_iff, shift7_fail_iff_of_mod24, leastShift_gt_seven_iff, and typeIIFailCount_3_7_eq_leastShiftGtCount_7.
+- **Patrick X. Gallagher**, *"The large sieve"* (`https://doi.org/10.1112/S0025579300007968`) — Gallagher (1967) analytic large sieve via the Sobolev inequality on the circle, independently formalized from scratch in ErdosStrausTypeII.LargeSieve (analytic_large_sieve_gallagher).
+- **Hugh L. Montgomery**, *"A Note on the Large Sieve"* (`https://doi.org/10.1112/jlms/s1-43.1.93`) — Montgomery (1968) arithmetic large sieve over squarefree moduli, independently formalized from scratch in ErdosStrausTypeII.LargeSieve (montgomery_arithmetic_large_sieve).
+- **Henryk Iwaniec**, *"A new form of the error term in the linear sieve"* (`https://doi.org/10.4064/aa-37-1-307-320`) — Iwaniec (1980) linear sieve lower bound motivating the atomic hypothesis LinearSieveUnderEHHyp under the Elliott-Halberstam conjecture in Proposition 4.
+- **John Friedlander and Henryk Iwaniec**, *"Opera de Cribro"* (`https://doi.org/10.1090/coll/057`) — Standard sieve monograph motivating the linear-sieve lower bound (Chapter 11, LinearSieveUnderEHHyp under Elliott-Halberstam) and Selberg's dimension-5/2 upper-bound sieve (SelbergDim52Hyp) parameterized explicitly in Proposition 4.
