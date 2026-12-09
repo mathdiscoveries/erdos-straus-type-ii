@@ -31,8 +31,7 @@ sources:
       LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in this repository;
       151/151 audited declarations in ErdosStrausTypeII/VerifyDraft2.lean). Secondary Python
       checks through 2^24 are separated as external certificates in Section 4 of the
-      companion paper; Conjecture 5 remains open. Generated and checked by AI research
-      agents. No human mathematician has yet refereed the proof.
+      companion paper; Conjecture 5 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof.
   - title: "Counting the number of solutions to the Erdős–Straus equation on unit fractions"
     authors:
       - "Christian Elsholtz"
@@ -120,15 +119,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 4 proved main results and the full abstract inventory against the Google-formalized Lean library and companion version 2 manuscript."
+      framework: "AI systems"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 4 proved main results and the full abstract inventory against the Google-formalized Lean library and companion version 2 manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization with from-scratch Gallagher-Montgomery large sieve and Mertens in arithmetic progressions."
   spend_usd: "not tracked"
-  notes: "AI research agents generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Proposition 4 (paper_prop4_eh_lower) takes the two atomic external sieve hypotheses LinearSieveUnderEHHyp (under the open Elliott-Halberstam conjecture) and SelbergDim52Hyp explicitly as Lean premises rather than deriving Iwaniec's linear sieve and Selberg's dim-5/2 sieve inside Lean; Lemma 1, Theorem 2, and Corollary 3 have zero divergences and require zero external hypotheses. Secondary Python checks through 2^24 are separated in Section 4 as Cert Only, and Conjecture 5 remains explicitly open."
@@ -400,3 +399,5 @@ alignment:
       lean: "ErdosStrausTypeII.eh_two_sided_k7"
       module: "Solution"
       status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Christian Elsholtz, Benjamin Dahan, Patrick X. Gallagher, and Hugh L. Montgomery and cited authors in sources."
