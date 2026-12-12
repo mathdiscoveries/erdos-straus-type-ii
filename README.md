@@ -19,7 +19,7 @@ Pure-kernel Lean 4.35 + Mathlib formalization covering **3 of 4 proved main resu
 lake build Challenge Solution
 ```
 
-Conjecture 5 (unconditional lower bound for $k(p) > 7$ and sharpness of $1 + |C|/2$ for $|C| \ge 2$) remains open. Secondary finite-range Python checks through $N = 2^{24}$ are separated in Section 4 of the companion manuscript. No human mathematician has yet refereed the proof.
+Conjecture 5 (unconditional lower bound for $k(p) > 7$ and sharpness of $1 + |C|/2$ for $|C| \ge 2$) remains open. In `ErdosStrausTypeII/receipt.json`, `kernel_fidelity.conditional[].proposition` shows the one-input open-problem projection (`LinearSieveUnderEHHyp`) with `hSel : SelbergDim52Hyp` listed separately under `cited_binders`, while the corresponding `ErdosStrausTypeII/Sanity.lean` iff witnesses bind the full two-input premise `LinearSieveUnderEHHyp ∧ SelbergDim52Hyp` to `¬ NoLinearSieveAndSelberg`. Secondary finite-range Python checks through $N = 2^{24}$ are separated in Section 4 of the companion manuscript. No human mathematician has yet refereed the proof.
 
 ## Prior Work and Antecedents
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "ErdosStrausTypeII",
-  "sources_sha256": "4b3ecc7e344e4aaff3d0c419dd3fdd2af767c8b43225c3ca093acf00ca2b6088",
+  "sources_sha256": "a6aa78782deabcc42a2446e024b300b9ba7381b7fbd43873b9406d03798675da",
   "external_hypotheses": [
     {
       "name": "ErdosStrausTypeII.SelbergDim52Hyp",
@@ -1225,5 +1225,6 @@
       "declaration": "ErdosStrausTypeII.worked_example_73",
       "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
     }
-  ]
+  ],
+  "shipped_source_files": 12
 }

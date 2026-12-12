@@ -188,9 +188,14 @@ status:
     Gallagher-Montgomery large sieve and Mertens AP proofs), and Corollary 3 require zero
     external hypotheses; Proposition 4 (proposition_eh_lower_bound_k7, eh_two_sided_k7,
     paper_prop4_eh_lower) is parameterized solely by the two atomic sieve hypotheses
-    LinearSieveUnderEHHyp and SelbergDim52Hyp. sorry_count does not count the intentional
-    Palomar Comparator sorry placeholders in Challenge.lean, against which Comparator checks
-    Solution.lean. Conjecture 5 remains open.
+    LinearSieveUnderEHHyp and SelbergDim52Hyp. In ErdosStrausTypeII/receipt.json,
+    kernel_fidelity.conditional[].proposition displays the one-input open-problem projection
+    (LinearSieveUnderEHHyp) after factoring out cited_binders (hSel : SelbergDim52Hyp),
+    whereas the Sanity iff witnesses (paper_prop4_eh_lower_cond,
+    proposition_eh_lower_bound_k7_cond, eh_two_sided_k7_cond) bind the full two-input
+    premise (LinearSieveUnderEHHyp ∧ SelbergDim52Hyp) to ¬ NoLinearSieveAndSelberg.
+    sorry_count does not count the intentional Palomar Comparator sorry placeholders in
+    Challenge.lean, against which Comparator checks Solution.lean. Conjecture 5 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

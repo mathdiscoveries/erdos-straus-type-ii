@@ -119,8 +119,9 @@ theorem paper_prop4_eh_lower
 
 /-- **Draft 2 Setup, Remarks 6–7, Table 2 Half-System Counts, Parity Laws, and Worked Examples
 (100% unconditional):** bundles the exact two-branch equivalence (for prime `p ≥ 5`,
-`0 < c ≤ 2p`, and `4 ∣ p + c`), exact shift-3 and shift-7
-characterizations, `E_{3,7}(N) = #{p ≤ N prime : k(p) > 7}` for all `N`, concrete half-system
+`0 < c ≤ 2p`, and `4 ∣ p + c`), the joint cutoff characterization `k(p) > 7` (see
+`shift3_fail_iff` and `shift7_fail_iff_of_mod24` for the separate shift-3 and shift-7 criteria),
+`E_{3,7}(N) = #{p ≤ N prime : k(p) > 7}` for all `N`, concrete half-system
 counts (`2, 8, 32, 16, 512, 2048` and `M({3,7,11}) = 512`), worked examples (`p = 3361, 73,
 1129`), converse counterexample (`p = 17, c = 7`), and the universal parity laws
 (`mod 168` even bad counts and `(p/7) = -1` odd-parity control lemma). -/
