@@ -5,4 +5,4 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import ErdosStrausTypeII.PaperDraft2
+public import ErdosStrausTypeII

@@ -6,7 +6,7 @@
     }
   ],
   "title": "Erd\u0151s\u2013Straus: A Sieve Bound on the Type II Branch for Fixed Shifts (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 3/4 proved main results without external hypotheses (Lemma 1 involution halving, Theorem 2 fixed-shift Type II large-sieve upper bound via from-scratch Gallagher-Montgomery large sieve and Mertens AP proofs, and Corollary 3 least-shift tail bounds) plus 1/4 (Proposition 4 conditional K = 7 lower bound and two-sided order) reduced to atomic sieve hypotheses LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in Challenge.lean / Solution.lean; 151/151 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Secondary Python checks through 2^24 are separated in Section 4 of the companion paper; Conjecture 5 remains open. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering 3/4 proved main results without external hypotheses (Lemma 1 involution halving, Theorem 2 fixed-shift Type II large-sieve upper bound via from-scratch Gallagher-Montgomery large sieve and Mertens AP proofs, and Corollary 3 least-shift tail bounds) plus 1/4 (Proposition 4 conditional K = 7 lower bound and two-sided order) reduced to atomic sieve hypotheses LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, against which Comparator checks Solution.lean; 152 public theorems and lemmas explicitly listed in ErdosStrausTypeII/VerifyDraft2.lean axiom-audited with zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only). Secondary Python checks through 2^24 are separated in Section 4 of the companion paper; Conjecture 5 remains open. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -49,7 +49,27 @@
       "identifier": "10.1090/coll/057",
       "relation": "references",
       "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.4064/aa-21-1-203-234",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300004708",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1006/jnth.1994.1008",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0025579300002886",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

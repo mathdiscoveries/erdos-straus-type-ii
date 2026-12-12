@@ -1,0 +1,1229 @@
+{
+  "schema_version": 2,
+  "target": "ErdosStrausTypeII",
+  "sources_sha256": "97e2a61ad1f90b2d8abb12ec936a15ce3f5449f2bccb12b064d20d8d0e41cac5",
+  "external_hypotheses": [
+    {
+      "name": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "Halberstam and Richert (1974), Sieve Methods, Theorem 5.7: dimension-5/2 Selberg upper-bound sieve for shifted prime products"
+    }
+  ],
+  "open_problems": [
+    {
+      "lean_def": "ErdosStrausTypeII.NoLinearSieveUnderEH",
+      "source_quote": "Whether the Elliott–Halberstam linear lower-bound sieve hypothesis `LinearSieveUnderEHHyp` fails (equivalently, whether for every $0 < \\delta < 1/10$ there is $N_0$ such that for all $N \\ge N_0$, with $z = N^{1/2 - \\delta}$ and $s = (1 - \\delta)/(1/2 - \\delta)$, $(1/32)(N/\\log N)\\,\\text{ehSieveProduct}(z)\\,\\text{linearSieveF}(s) \\le |\\text{ehSurvivors}(N, z)|$; because this relies on the unproved Elliott–Halberstam conjecture, `NoLinearSieveUnderEH` is an open problem).",
+      "lean_statement_sha256": "b88d189da7db23c542f5318b6e673b061b13c2503b810be266c76284f12ea798",
+      "open_citation": "Open: equivalent to a linear lower-bound sieve at level N^(1-delta) for the shifted primes, which needs the unproved Elliott-Halberstam conjecture on primes in arithmetic progressions (Bombieri-Vinogradov gives only level 1/2)."
+    },
+    {
+      "lean_def": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
+      "source_quote": "Whether the conjunction of the Elliott–Halberstam linear sieve hypothesis `LinearSieveUnderEHHyp` and the dimension-$5/2$ Selberg upper-bound sieve `SelbergDim52Hyp` (proved unconditionally in Halberstam–Richert 1974, Theorem 5.7) fails (mathematically equivalent to `NoLinearSieveUnderEH`, an open problem).",
+      "lean_statement_sha256": "5b151436956a056551a025c4dd7ee18a104964a9f130a3f6895f755abfd1b526",
+      "open_citation": "Open: equivalent to a linear lower-bound sieve at level N^(1-delta) for the shifted primes, which needs the unproved Elliott-Halberstam conjecture on primes in arithmetic progressions (Bombieri-Vinogradov gives only level 1/2)."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every $c \\equiv 3 \\pmod 4$, $2 \\mid \\varphi(c)$, $-a \\neq a$ in $(\\mathbb{Z}/c\\mathbb{Z})^\\times$, every half-system $S$ of $c$ satisfies $|S| = |S^c| = \\varphi(c)/2$, and $|\\text{HalfSystem}(c)| = 2^{\\varphi(c)/2}$; moreover, for every prime $p \\equiv 1 \\pmod 4$ and $c \\equiv 3 \\pmod 4$ with $c < p$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$, every prime factor $q$ of $\\text{shiftDenom}(p, c)$ lies in `primeFactorResidues p c`, and if $\\neg \\text{TypeIIWorks}(p, c)$ then `primeFactorResidues p c` contains no opposite pair $\\{a, -a\\}$ and is contained in some half-system $S$.",
+      "lean_theorem": "ErdosStrausTypeII.paper_lem1_involution",
+      "lean_statement_sha256": "bc14a228f6d248ab17e0404bd829ea81ba6db5c1ddfff57672589632a43eb9af",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every nonempty finite set $C$ of integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that for all $N \\ge 3$, $\\text{typeIIFailCount}(C, N) \\le K \\cdot N \\cdot (\\log N)^{-(1 + |C|/2)}$.",
+      "lean_theorem": "ErdosStrausTypeII.paper_thm2_main",
+      "lean_statement_sha256": "1b0c2c3e17b2dfa4acc248fc7653f0939491f23191a7d9ebcbc41c2f7e87afe3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.paper_thm2_main_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every $K$, $|\\text{shiftsUpTo}(K)| = \\lfloor (K + 1)/4 \\rfloor$; for every $K \\ge 3$, there exists $M > 0$ such that for all $N \\ge 3$, $\\text{leastShiftGtCount}(K, N) \\le M \\cdot N \\cdot (\\log N)^{-(1 + \\lfloor (K+1)/4 \\rfloor / 2)}$; in particular the exponent is $-2, -5/2, -7/2, -4$ for $K = 7, 11, 19, 23$, respectively.",
+      "lean_theorem": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "lean_statement_sha256": "86e65488eb8ab054dc4d3b9c621a8e23bf9011e3f1c237f72b6bd82e2b97ad0c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "Conditionally on `LinearSieveUnderEHHyp` and `SelbergDim52Hyp`, there exist $c_0 > 0$ and $N_0$ such that for all $N \\ge N_0$, $c_0 N (\\log N)^{-2} \\le \\text{leastShiftGtCount}(7, N)$, and hence there exist $c_0, C_0 > 0$ and $N_0$ such that $c_0 N (\\log N)^{-2} \\le \\text{leastShiftGtCount}(7, N) \\le C_0 N (\\log N)^{-2}$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.paper_prop4_eh_lower",
+      "lean_statement_sha256": "894e4c9a3e18199b09c9cb2120983842bc89455175f4267151f8d71d0f6934a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "conditional_witness": "ErdosStrausTypeIISanity.paper_prop4_eh_lower_cond",
+      "open_problem": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
+      "nonvacuity_class": "conditional-on-open-problem"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "Unified bundle of the two-branch shift equivalence (`ShiftWorks p c ↔ TypeIIWorks p c ∨ TypeIWorks p c`), the exact characterization of `leastShift p > 7`, the equality `typeIIFailCount {3, 7} N = leastShiftGtCount 7 N`, the half-system counts for $c \\in \\{3, 7, 11, 15, 19, 23\\}$ and $\\{3, 7, 11\\}$, the worked prime examples $p = 3361, 73, 1129$, the converse counterexample $(p, c) = (17, 7)$, and the parity laws for `badCountM3` and `badCountM7`.",
+      "lean_theorem": "ErdosStrausTypeII.paper_setup_and_examples",
+      "lean_statement_sha256": "bc815984f1f6fbe3b0ebe1c21afc014f1cf7cf4eb5a6e6d25a9f5553226affe6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "Whenever $4/p = 1/x + 1/y + 1/z$ with $0 < p$ and $0 < x \\le y \\le z$, we have $p < 4x \\le 3p$ and `ShiftWorks p (4 * x - p)`.",
+      "lean_theorem": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "lean_statement_sha256": "eae88919e29a9cf903d6a87bf08b2a49c3036170d3a2d4a6bcb4d76205655a98",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.shift_bounds_of_decomposition_nonvacuous"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "`leastShift 2 = 2`.",
+      "lean_theorem": "ErdosStrausTypeII.leastShift_two",
+      "lean_statement_sha256": "fd49b4aace6f601fb9d0f7b07b883a778ec5418bd07bf510ca028f5eb1333155",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For every prime $p \\equiv 3 \\pmod 4$, `leastShift p = 1`.",
+      "lean_theorem": "ErdosStrausTypeII.leastShift_of_mod_four_eq_three",
+      "lean_statement_sha256": "0aaa31a9127b7a7b76df0d4b4162b72553852007f40170ab5523f87d75e5437b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.leastShift_of_mod_four_eq_three_nonvacuous"
+    },
+    {
+      "claim_id": "C9",
+      "informal_statement": "For $a, b > 0$, $a/b = 1/y + 1/z$ has a positive integer solution $(y, z)$ if and only if there exist coprime $u, v > 0$ with $u v \\mid b$ and $a \\mid (b/(u v))(u + v)$.",
+      "lean_theorem": "ErdosStrausTypeII.two_unit_fraction_iff_coprime",
+      "lean_statement_sha256": "a94df576785957274b84b4662ceb100cf5e99305816f11aadef98514654e101e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.two_unit_fraction_iff_coprime_nonvacuous"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For prime $p$, $0 < c < p$, and $4 \\mid p + c$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$.",
+      "lean_theorem": "ErdosStrausTypeII.coprime_shiftDenom_of_lt",
+      "lean_statement_sha256": "2099d1439e675ea9c7f4240703bac8f7482f5e47cea4deef9b29902560d4637a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.coprime_shiftDenom_of_lt_nonvacuous"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For prime $p \\ge 5$, $0 < c \\le 2p$, and $4 \\mid p + c$, $\\gcd(c, p \\cdot \\text{shiftDenom}(p, c)) = 1$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$, and $p \\nmid \\text{shiftDenom}(p, c)$.",
+      "lean_theorem": "ErdosStrausTypeII.coprime_shift_prod_of_le_two_mul",
+      "lean_statement_sha256": "e31f43d2278d3f644726ce4f7b740599723d1f4cc6ba9038fa6f3f7cad9c4210",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.coprime_shift_prod_of_le_two_mul_nonvacuous"
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For prime $p \\ge 5$, $0 < c \\le 2p$, and $4 \\mid p + c$, `ShiftWorks p c ↔ TypeIIWorks p c ∨ TypeIWorks p c`.",
+      "lean_theorem": "ErdosStrausTypeII.shiftWorks_iff_typeII_or_typeI",
+      "lean_statement_sha256": "ae78a6bbd3a2839a439563a7826ca60ef8905f5ebd23519f16bf93e955cfed64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.coprime_shift_prod_of_le_two_mul_nonvacuous"
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For $p > 0$, `TypeIIWorks p c` implies `ShiftWorks p c` and yields positive multiples $y, z$ of $p$ with $4/p = 1/\\text{shiftDenom}(p, c) + 1/y + 1/z$.",
+      "lean_theorem": "ErdosStrausTypeII.typeIIWorks_gives_solution",
+      "lean_statement_sha256": "5e6e15e8c1ea390874cfa885b9ba5303a11252918ef470df112757d75673b377",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.typeIIWorks_gives_solution_nonvacuous"
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For $c, p > 0$, $4 \\mid p + c$, and $\\gcd(\\text{shiftDenom}(p, c), c) = 1$, `TypeIIWorks p c` holds iff there exist exponents $e(q) \\in \\mathbb{Z}$ with $|e(q)| \\le v_q(\\text{shiftDenom}(p, c))$ whose product $\\prod_q q^{e(q)} = -1$ in $(\\mathbb{Z}/c\\mathbb{Z})^\\times$.",
+      "lean_theorem": "ErdosStrausTypeII.typeIIWorks_iff_signed_prime_powers",
+      "lean_statement_sha256": "9001809bb47f8689b679d9df43a7fdd33ded414a7a27febf3490dfb8e06cec33",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.typeIIWorks_iff_signed_prime_powers_nonvacuous"
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "For prime $p \\equiv 1 \\pmod 4$, $\\neg \\text{TypeIIWorks}(p, 3)$ holds iff $p \\equiv 1 \\pmod{24}$ and every prime divisor $q \\mid \\text{shiftDenom}(p, 3)$ satisfies $q \\equiv 1 \\pmod 3$; moreover $\\neg \\text{TypeIIWorks}(p, 3) \\leftrightarrow \\neg \\text{ShiftWorks}(p, 3) \\leftrightarrow 3 < \\text{leastShift}(p)$.",
+      "lean_theorem": "ErdosStrausTypeII.shift3_fail_iff",
+      "lean_statement_sha256": "c95f537e147124f546a31f297ebb4d5f2bd6ecc0a19911caaf18eb643bdc66a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.shift3_fail_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "For prime $p \\equiv 1 \\pmod{24}$, $\\neg \\text{TypeIIWorks}(p, 7)$ holds iff every prime divisor $q \\mid \\text{shiftDenom}(p, 7)$ satisfies $q \\bmod 7 \\in \\{1, 2, 4\\}$, and $\\neg \\text{TypeIIWorks}(p, 7) \\leftrightarrow \\neg \\text{ShiftWorks}(p, 7)$.",
+      "lean_theorem": "ErdosStrausTypeII.shift7_fail_iff_of_mod24",
+      "lean_statement_sha256": "96a5a842acf507fb160e600e484a1ca7acf0991d301c730fecb983d175355def",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.shift7_fail_iff_of_mod24_nonvacuous"
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "For every prime $p$, $7 < \\text{leastShift}(p)$ iff $p \\bmod 168 \\in \\{1, 25, 121\\}$, every prime $q \\mid \\text{shiftDenom}(p, 3)$ satisfies $q \\equiv 1 \\pmod 3$, and every prime $q \\mid \\text{shiftDenom}(p, 7)$ satisfies $q \\bmod 7 \\in \\{1, 2, 4\\}$.",
+      "lean_theorem": "ErdosStrausTypeII.leastShift_gt_seven_iff",
+      "lean_statement_sha256": "d672282917f2da194f49bbbe27116cc6a339281809e0fb9be94e68c7e84e40de",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.eh_local_sieve_geometry_nonvacuous"
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "For every $N$, `typeIIFailCount {3, 7} N = leastShiftGtCount 7 N`.",
+      "lean_theorem": "ErdosStrausTypeII.typeIIFailCount_3_7_eq_leastShiftGtCount_7",
+      "lean_statement_sha256": "fadac995263ebf838fb9aac7e1e9d0395dec49a2089bf32c07bd3cab82b20b71",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.card_shiftsUpTo_nonvacuous"
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "$3361$ is prime, `shiftDenom 3361 3 = 841`, $4/3361 = 1/841 + 1/974690 + 1/28266010$, `TypeIIWorks 3361 3`, and `leastShift 3361 = 3`.",
+      "lean_theorem": "ErdosStrausTypeII.worked_example_3361",
+      "lean_statement_sha256": "7eb53d585db25b2cfa69d30f78561507678568ff5ddbf8be68ed745ef8642373",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C20",
+      "informal_statement": "$73$ is prime, `shiftDenom 73 3 = 19`, `shiftDenom 73 7 = 20`, $4/73 = 1/20 + 1/292 + 1/730$, $\\neg \\text{TypeIIWorks}(73, 3)$, `TypeIIWorks 73 7`, and `leastShift 73 = 7`.",
+      "lean_theorem": "ErdosStrausTypeII.worked_example_73",
+      "lean_statement_sha256": "a39113ac04bdd769671a3561a3c12e20092e1e40d92ed593c8158de9921f226a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C21",
+      "informal_statement": "$1129$ is prime, `shiftDenom 1129 3 = 283`, `shiftDenom 1129 7 = 284`, `shiftDenom 1129 11 = 285`, $4/1129 = 1/285 + 1/33870 + 1/214510$, $7 < \\text{leastShift}(1129)$, `TypeIIWorks 1129 11`, and `leastShift 1129 = 11`.",
+      "lean_theorem": "ErdosStrausTypeII.worked_example_1129",
+      "lean_statement_sha256": "9217fe3e16a98fa0e19e0cecf7647b7953d820c191404b8245e11591671330c0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C22",
+      "informal_statement": "$17$ is prime, `shiftDenom 17 7 = 6`, $4/17 = 1/6 + 1/17 + 1/102$, `TypeIIWorks 17 7`, yet no two prime divisors $q_1, q_2 \\mid 6$ satisfy $7 \\mid q_1 + q_2$.",
+      "lean_theorem": "ErdosStrausTypeII.converse_counterexample_17_7",
+      "lean_statement_sha256": "3de1191bac634a4c56e3c8e5b757be27b47a706d585bfc1ce59db8d9c7a6d6a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C23",
+      "informal_statement": "For odd $c \\ge 3$ and every $a \\in (\\mathbb{Z}/c\\mathbb{Z})^\\times$, $-a \\neq a$.",
+      "lean_theorem": "ErdosStrausTypeII.neg_ne_self_units_of_odd",
+      "lean_statement_sha256": "db6a572ffb477d65a50f64c3f5e943754a1707765aa44ed4ba2c28d676b82883",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.neg_ne_self_units_of_odd_nonvacuous"
+    },
+    {
+      "claim_id": "C24",
+      "informal_statement": "For odd $c \\ge 3$, $2 \\mid \\varphi(c)$.",
+      "lean_theorem": "ErdosStrausTypeII.even_totient_of_odd_ge_three",
+      "lean_statement_sha256": "5dd5088bca492222db18242e708c1041b0377042fad86e3370f19ece51eb063e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.card_halfSystem_nonvacuous"
+    },
+    {
+      "claim_id": "C25",
+      "informal_statement": "For odd $c \\ge 3$, $|\\text{HalfSystem}(c)| = 2^{\\varphi(c)/2}$.",
+      "lean_theorem": "ErdosStrausTypeII.card_halfSystem",
+      "lean_statement_sha256": "bb6fa6ff5e097d62fc9e6f16e157679abd117869579ffeb94a7e478eaa326c3c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.card_halfSystem_nonvacuous"
+    },
+    {
+      "claim_id": "C26",
+      "informal_statement": "For prime $p \\equiv 1 \\pmod 4$ and $c \\equiv 3 \\pmod 4$ with $c < p$ and $\\neg \\text{TypeIIWorks}(p, c)$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$ and `primeFactorResidues p c` is negation-free.",
+      "lean_theorem": "ErdosStrausTypeII.lemma_involution",
+      "lean_statement_sha256": "b75f45fbed0ed024e2e65cb72830690228015d71346b641c7f0d659de36c3988",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.lemma_involution_halfSystem_nonvacuous"
+    },
+    {
+      "claim_id": "C27",
+      "informal_statement": "For odd $c \\ge 3$, every negation-free subset $T \\subseteq (\\mathbb{Z}/c\\mathbb{Z})^\\times$ is contained in some half-system $S$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_halfSystem_superset",
+      "lean_statement_sha256": "c213a76452f3e7fe027e8e5f121cad1cda02aaa6865aa917d97c36219adb922c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.exists_halfSystem_superset_nonvacuous"
+    },
+    {
+      "claim_id": "C28",
+      "informal_statement": "Under the hypotheses of C26, `primeFactorResidues p c` is contained in some half-system $S$.",
+      "lean_theorem": "ErdosStrausTypeII.lemma_involution_halfSystem",
+      "lean_statement_sha256": "2aa6f77d32cce0a0c22b6f4e2724ba8c750880ea642c21cc9fe540f2fa221431",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.lemma_involution_halfSystem_nonvacuous"
+    },
+    {
+      "claim_id": "C29",
+      "informal_statement": "For every finite set $C$ with $c \\equiv 3 \\pmod 4$ for all $c \\in C$, $|\\text{HalfSystemTuple}(C)| = \\prod_{c \\in C} 2^{\\varphi(c)/2}$.",
+      "lean_theorem": "ErdosStrausTypeII.card_halfSystemTuple",
+      "lean_statement_sha256": "3fb6e29b8d5144576f3d498548e3bc522522131c93fd203b48cc8a91240dd51f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.card_halfSystemTuple_nonvacuous"
+    },
+    {
+      "claim_id": "C30",
+      "informal_statement": "The half-system counts $2^{\\varphi(c)/2}$ for $c = 3, 7, 11, 15, 19, 23$ equal $2, 8, 32, 16, 512, 2048$, and the product over $\\{3, 7, 11\\}$ equals $512$.",
+      "lean_theorem": "ErdosStrausTypeII.halfSystem_counts_table2",
+      "lean_statement_sha256": "17c2df52fc3655384e0da3bb39029449bfbee760d2890997ae3438ce862916ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C31",
+      "informal_statement": "For any $a : \\mathbb{N} \\to \\mathbb{C}$ and $N, Q \\ge 1$, $\\sum_{1 \\le q \\le Q} \\sum_{\\gcd(r,q)=1} |\\text{expPoly}(a, N, r/q)|^2 \\le (Q^2 + \\pi N) \\sum_{1 \\le n \\le N} |a_n|^2$.",
+      "lean_theorem": "ErdosStrausTypeII.analytic_large_sieve_gallagher",
+      "lean_statement_sha256": "2e7ba38f9dd2d27d787c2879a5fdd1c1ac377cec7693ac4049937c161cfad4da",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.analytic_large_sieve_gallagher_nonvacuous"
+    },
+    {
+      "claim_id": "C32",
+      "informal_statement": "For $N, Q \\ge 1$, $A \\subseteq [1, N]$, and residue sets $\\Omega(\\ell) \\subset \\mathbb{Z}/\\ell\\mathbb{Z}$ avoided by $A$ with $|\\Omega(\\ell)| < \\ell$ for all primes $\\ell \\le Q$, $|A| \\le (\\pi N + Q^2) / \\text{largeSieveDenom}(Q, \\ell \\mapsto |\\Omega(\\ell)|)$.",
+      "lean_theorem": "ErdosStrausTypeII.montgomery_arithmetic_large_sieve",
+      "lean_statement_sha256": "7ddcb759f93ee8f849c2f16947dfaba868d5f224867afdb48829274c8a91507e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.montgomery_arithmetic_large_sieve_nonvacuous"
+    },
+    {
+      "claim_id": "C33",
+      "informal_statement": "For $q \\ge 1$ and $a \\in (\\mathbb{Z}/q\\mathbb{Z})^\\times$, there exists $C_1 \\ge 0$ such that $|\\sum_{p \\le x,\\, p \\equiv a} (\\log p)/p - (\\log x)/\\varphi(q)| \\le C_1$ for all $x \\ge 2$.",
+      "lean_theorem": "ErdosStrausTypeII.mertens_first_ap",
+      "lean_statement_sha256": "a58e1991b6806d29101ad2e56b65732a9530315d1df474f11402b338de68301d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.mertens_first_ap_nonvacuous"
+    },
+    {
+      "claim_id": "C34",
+      "informal_statement": "For $q \\ge 1$ and $a \\in (\\mathbb{Z}/q\\mathbb{Z})^\\times$, there exists $C_2 \\ge 0$ such that $|\\sum_{p \\le x,\\, p \\equiv a} 1/p - (\\log \\log x)/\\varphi(q)| \\le C_2$ for all $x \\ge 2$.",
+      "lean_theorem": "ErdosStrausTypeII.mertens_second_ap",
+      "lean_statement_sha256": "cb8ff955a01f609e4cf0e5a4753570079b4d61a089c3bbf3155b82420c7e366a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.mertens_first_ap_nonvacuous"
+    },
+    {
+      "claim_id": "C35",
+      "informal_statement": "There exists $C_1 \\ge 0$ such that $|\\sum_{p \\le x} (\\log p)/p - \\log x| \\le C_1$ for all $x \\ge 2$.",
+      "lean_theorem": "ErdosStrausTypeII.mertens_first_primes",
+      "lean_statement_sha256": "2b61bbb5e2c5aa6ea303b31ee2c679b0fddd8b6890d38babe0a79a3467c791a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C36",
+      "informal_statement": "There exists $C_2 \\ge 0$ such that $|\\sum_{p \\le x} 1/p - \\log \\log x| \\le C_2$ for all $x \\ge 2$.",
+      "lean_theorem": "ErdosStrausTypeII.mertens_second_primes",
+      "lean_statement_sha256": "8e35d55f684487160dbcb96369a50efcfd47d30257b57214a370a30978d47122",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C37",
+      "informal_statement": "There exists $C \\ge 0$ such that $|\\sum_{a < p \\le b} 1/p - \\log(\\log b / \\log a)| \\le C / \\log a$ for all $2 \\le a \\le b$.",
+      "lean_theorem": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "lean_statement_sha256": "d1eeb7c64083f49c3ae682310a95520e125164e1dde4d6ad265ca9de17f73b80",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C38",
+      "informal_statement": "For every nonempty finite set $C$ of integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that $\\text{typeIIFailCount}(C, N) \\le K N (\\log N)^{-(1 + |C|/2)}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "lean_statement_sha256": "b75ea1f1bdb432850268089825e77d47aad11b342951d5ba85433edf3d8fabef",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.paper_thm2_main_nonvacuous"
+    },
+    {
+      "claim_id": "C39",
+      "informal_statement": "For every $K$, $|\\text{shiftsUpTo}(K)| = \\lfloor (K + 1)/4 \\rfloor$.",
+      "lean_theorem": "ErdosStrausTypeII.card_shiftsUpTo",
+      "lean_statement_sha256": "0d611f9b86bc369e859ef070627ae7fb53854ae54c8c6b8eab92df256e091460",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.card_shiftsUpTo_nonvacuous"
+    },
+    {
+      "claim_id": "C40",
+      "informal_statement": "For every $K \\ge 3$ and $N$, $\\text{leastShiftGtCount}(K, N) \\le \\text{typeIIFailCount}(\\text{shiftsUpTo}(K), N)$.",
+      "lean_theorem": "ErdosStrausTypeII.leastShiftGtCount_le_typeIIFailCount",
+      "lean_statement_sha256": "ec9e39624a2046f0cc7b878bb5a83aa626f9e79b8ce83ed2aaa6806eaaf5e798",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.leastShiftGtCount_le_typeIIFailCount_nonvacuous"
+    },
+    {
+      "claim_id": "C41",
+      "informal_statement": "For every $K \\ge 3$, there exists $M > 0$ such that $\\text{leastShiftGtCount}(K, N) \\le M N (\\log N)^{-(1 + \\lfloor (K+1)/4 \\rfloor / 2)}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "lean_statement_sha256": "19665a824c1ab593d94d2c0ef8a8d94273758612b8cc85acb856218d3346b3e8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.corollary_leastShift_tail_upper_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C42",
+      "informal_statement": "There exists $M > 0$ such that $\\text{leastShiftGtCount}(7, N) \\le M N (\\log N)^{-2}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.corollary_k_gt_7",
+      "lean_statement_sha256": "a636753f566a41cc54976550411298dce7efc1f4cba218c7d1c84817aa732464",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C43",
+      "informal_statement": "There exists $M > 0$ such that $\\text{leastShiftGtCount}(11, N) \\le M N (\\log N)^{-5/2}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.corollary_k_gt_11",
+      "lean_statement_sha256": "bdc8745123e2d7f7ed105704f33c443659d92a50797448eeff11145e1aa174ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C44",
+      "informal_statement": "There exists $M > 0$ such that $\\text{leastShiftGtCount}(19, N) \\le M N (\\log N)^{-7/2}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.corollary_k_gt_19",
+      "lean_statement_sha256": "5af2322b80dd8f0a3df4b0aad464ad01b5110cd21960bcc6b5cb3bc7263aa9c9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C45",
+      "informal_statement": "There exists $M > 0$ such that $\\text{leastShiftGtCount}(23, N) \\le M N (\\log N)^{-4}$ for all $N \\ge 3$.",
+      "lean_theorem": "ErdosStrausTypeII.corollary_k_gt_23",
+      "lean_statement_sha256": "09b9c5173bb81a35c89aa9c4d3a7d8d042ea6514b3b6e10d9f3f362baaf8303f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C46",
+      "informal_statement": "For $n > 0$ with $3 \\nmid n$, $\\text{badCountM3}(n)$ is even iff $n \\equiv 1 \\pmod 3$.",
+      "lean_theorem": "ErdosStrausTypeII.even_badCountM3_iff",
+      "lean_statement_sha256": "f96b81ee69d9101bfceffa9b0d830867bc3b8db65231e34c710283ff802863ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.even_badCountM3_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C47",
+      "informal_statement": "For $n > 0$ with $7 \\nmid n$, $\\text{badCountM7}(n)$ is even iff $n \\bmod 7 \\in \\{1, 2, 4\\}$ and odd iff $n \\bmod 7 \\in \\{3, 5, 6\\}$.",
+      "lean_theorem": "ErdosStrausTypeII.even_badCountM7_iff",
+      "lean_statement_sha256": "85c5d6acaad14b522aab3d011ccc60c0edca06ac9a5a11ec347e5695e408d1a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.even_badCountM7_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C48",
+      "informal_statement": "For prime $p$ with $p \\bmod 168 \\in \\{1, 25, 121\\}$, $\\text{shiftDenom}(p, 3) \\equiv 1 \\pmod 6$, $\\text{shiftDenom}(p, 7) \\bmod 7 \\in \\{1, 2, 4\\}$, $2 \\mid \\text{shiftDenom}(p, 7)$, $3 \\nmid \\text{shiftDenom}(p, 7)$, and both `badCountM3 (shiftDenom p 3)` and `badCountM7 (shiftDenom p 7)` are even.",
+      "lean_theorem": "ErdosStrausTypeII.even_badCounts_of_mod_168",
+      "lean_statement_sha256": "2e3cbcf4142b99a8631da04f5906ad5549f63bdd79bed045285b5d20f06afb37",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.even_badCounts_of_mod_168_nonvacuous"
+    },
+    {
+      "claim_id": "C49",
+      "informal_statement": "For prime $p \\equiv 1 \\pmod{24}$ with $p \\bmod 7 \\in \\{3, 5, 6\\}$, `badCountM7 (shiftDenom p 7)` is odd.",
+      "lean_theorem": "ErdosStrausTypeII.odd_badCountM7_of_nonresidue",
+      "lean_statement_sha256": "1740e911f10cfec13da5996ab9bf5e4ff30e03d2d320734c8ffc4eafcb2cb8a7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.odd_badCountM7_of_nonresidue_nonvacuous"
+    },
+    {
+      "claim_id": "C50",
+      "informal_statement": "For prime $p$ with $p \\bmod 168 \\in \\{1, 25, 121\\}$, $7 < \\text{leastShift}(p)$ iff `badCountM3 (shiftDenom p 3) = 0 ∧ badCountM7 (shiftDenom p 7) = 0`.",
+      "lean_theorem": "ErdosStrausTypeII.leastShift_gt_seven_iff_badCount_zero",
+      "lean_statement_sha256": "1872b9bf71e4a24719c58ff78827836fe405bddb910f52d13c9e0c417f881cd6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.even_badCounts_of_mod_168_nonvacuous"
+    },
+    {
+      "claim_id": "C51",
+      "informal_statement": "For prime $\\ell$: if $\\ell = 5$ then `ehRemovedCount 5 = 2`, `ehSieveDensity 5 = 1/2`, and $-3 \\neq -7$ in $\\mathbb{Z}/5\\mathbb{Z}$; if $\\ell > 7$ then $-3, -7, 0$ are distinct in $\\mathbb{Z}/\\ell\\mathbb{Z}$, `ehRemovedCount ℓ ≤ 2`, `ehSieveDensity ℓ ≤ 2/(ℓ - 1)`, and `ehSieveDensity ℓ < 1`.",
+      "lean_theorem": "ErdosStrausTypeII.eh_local_sieve_geometry",
+      "lean_statement_sha256": "57734401a3f9ffc4730f293fc449eb978288120578fbafa2963daafeef0b83fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.eh_local_sieve_geometry_nonvacuous"
+    },
+    {
+      "claim_id": "C52",
+      "informal_statement": "There exists $c_V > 0$ such that $c_V / \\log z \\le \\text{ehSieveProduct}(z)$ for all $z \\ge 8$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "lean_statement_sha256": "6ee772c6f9ca5105d04d548859164ccceba7fc20ba7176f475a00b37b4803aea",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C53",
+      "informal_statement": "For $0 < \\delta < 1/10$, $s = (1 - \\delta)/(1/2 - \\delta)$ satisfies $s = 2 + 2\\delta/(1 - 2\\delta)$, $2 < s < 4$, and $(e^\\gamma / 2)\\delta \\le \\text{linearSieveF}(s)$.",
+      "lean_theorem": "ErdosStrausTypeII.linearSieve_param_lower",
+      "lean_statement_sha256": "8a8864bcff6ad39504858c88e2603c6103468a493aafe94568216a42f6a00b8b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.exists_badQ1_sum_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C54",
+      "informal_statement": "Assuming `LinearSieveUnderEHHyp`, there exists $c_1 > 0$ such that for all $0 < \\delta < 1/10$ there is $N_0$ with $c_1 \\delta N / (\\log N)^2 \\le |\\text{ehSurvivors}(N, N^{1/2-\\delta})|$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "lean_statement_sha256": "b933d63b073f65640cd7af67281b4510750d37c911ac73c8014619bd9f817b40",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "conditional_witness": "ErdosStrausTypeIISanity.exists_ehSurvivors_lower_bound_cond",
+      "open_problem": "ErdosStrausTypeII.NoLinearSieveUnderEH",
+      "nonvacuity_class": "conditional-on-open-problem"
+    },
+    {
+      "claim_id": "C55",
+      "informal_statement": "For $N \\ge 3$ and $z > 1$ with $N < z^3$, $|\\text{ehSurvivors}(N, z)| \\le \\text{leastShiftGtCount}(7, N) + |\\text{ehTwoBadM3}(N, z)| + |\\text{ehTwoBadM7}(N, z)|$.",
+      "lean_theorem": "ErdosStrausTypeII.survivors_card_le_k7_add_twoBad",
+      "lean_statement_sha256": "9d5f993a1867ca85e72881ecf5b2496c30c35d0de2996b2e70ee2f7dd6f5fe34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.survivors_card_le_k7_add_twoBad_nonvacuous"
+    },
+    {
+      "claim_id": "C56",
+      "informal_statement": "There exists $C_{r3} > 0$ such that for every $0 < \\delta < 1/10$ there is $N_0$ with $\\sum_{r \\le N^{2\\delta},\\, \\ell \\mid r \\Rightarrow \\ell \\equiv 1 \\pmod 3} \\text{singularSeries}(r)/r \\le C_{r3} (\\delta \\log N)^{1/2}$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "lean_statement_sha256": "1a297680fc9de666eb37b326d242fc67c51bb52fa0c8ac3a34d0587f286a83fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C57",
+      "informal_statement": "There exists $C_{r7} > 0$ such that for every $0 < \\delta < 1/10$ there is $N_0$ with $\\sum_{r \\le N^{2\\delta},\\, \\ell \\mid r \\Rightarrow \\ell \\bmod 7 \\in \\{1, 2, 4\\}} \\text{singularSeries}(r)/r \\le C_{r7} (\\delta \\log N)^{1/2}$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "lean_statement_sha256": "1af93b150affe818335114ea8f0441811469fe3877389e61fdc214a4f31fce5c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C58",
+      "informal_statement": "For every $0 < \\delta < 1/10$ there is $N_0$ such that $\\sum_{\\lceil N^{1/2-\\delta} \\rceil \\le q_1 \\le \\lfloor \\sqrt{N} \\rfloor,\\, q_1 \\text{ prime}} 1/q_1 \\le 5\\delta$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "lean_statement_sha256": "d55d97a203af08e0ad3baca00e845882f4b2f91bfac042a71c2a0385e7a5dd1f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.exists_badQ1_sum_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C59",
+      "informal_statement": "For $N \\ge 16$ and $0 < \\delta < 1/10$, with $z = N^{1/2-\\delta}$ and $z_0 = N^{1/10}$, $|\\text{ehTwoBadM3}(N, z)|$ is bounded by the double sum of $|\\text{ehInnerM3}(N, r, q_1, z_0)|$ over $r \\le \\lfloor N^{2\\delta} \\rfloor$ with all prime factors $\\equiv 1 \\pmod 3$ and primes $q_1 \\in [\\lceil z \\rceil, \\lfloor \\sqrt{N} \\rfloor]$.",
+      "lean_theorem": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "lean_statement_sha256": "fbbc957914860318327fdec6b4a9fd66a6cd857f0bc1bb2c51ef5c17871e4445",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.ehTwoBadM3_card_le_double_sum_nonvacuous"
+    },
+    {
+      "claim_id": "C60",
+      "informal_statement": "For $N \\ge 16$ and $0 < \\delta < 1/10$, with $z = N^{1/2-\\delta}$ and $z_0 = N^{1/10}$, $|\\text{ehTwoBadM7}(N, z)|$ is bounded by the double sum of $|\\text{ehInnerM7}(N, r, q_1, z_0)|$ over $r \\le \\lfloor N^{2\\delta} \\rfloor$ with all prime factors $\\bmod 7 \\in \\{1, 2, 4\\}$ and primes $q_1 \\in [\\lceil z \\rceil, \\lfloor \\sqrt{N} \\rfloor]$.",
+      "lean_theorem": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "lean_statement_sha256": "032e7e1bb2baa6c314582aff7a7a93bd99b95cb4244d6e9af8df0aa7e9880314",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "ErdosStrausTypeIISanity.ehTwoBadM3_card_le_double_sum_nonvacuous"
+    },
+    {
+      "claim_id": "C61",
+      "informal_statement": "Assuming `SelbergDim52Hyp`, there exists $c_2 > 0$ such that for all $0 < \\delta < 1/10$ there is $N_0$ with $|\\text{ehTwoBadM3}(N, N^{1/2-\\delta})| + |\\text{ehTwoBadM7}(N, N^{1/2-\\delta})| \\le c_2 \\delta^{3/2} N / (\\log N)^2$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "lean_statement_sha256": "42a16cceb84f216119db030f683f7ac8658925a134632b82392fc115a87727e5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C62",
+      "informal_statement": "Assuming `LinearSieveUnderEHHyp` and `SelbergDim52Hyp`, there exist $c_0 > 0$ and $N_0$ such that $c_0 N (\\log N)^{-2} \\le \\text{leastShiftGtCount}(7, N)$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.proposition_eh_lower_bound_k7",
+      "lean_statement_sha256": "0ad3f42a7d19b579c305e9f9a5f08a6036469e84191edeb6293d8a217b9f21e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "conditional_witness": "ErdosStrausTypeIISanity.proposition_eh_lower_bound_k7_cond",
+      "open_problem": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
+      "nonvacuity_class": "conditional-on-open-problem"
+    },
+    {
+      "claim_id": "C63",
+      "informal_statement": "Assuming `LinearSieveUnderEHHyp` and `SelbergDim52Hyp`, there exist $c_0, C_0 > 0$ and $N_0$ such that $c_0 N (\\log N)^{-2} \\le \\text{leastShiftGtCount}(7, N) \\le C_0 N (\\log N)^{-2}$ for all $N \\ge N_0$.",
+      "lean_theorem": "ErdosStrausTypeII.eh_two_sided_k7",
+      "lean_statement_sha256": "43c485e54daa966090db2e4970b80b7c62f431bbad58b6b5e000653a935c7f9a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "conditional_witness": "ErdosStrausTypeIISanity.eh_two_sided_k7_cond",
+      "open_problem": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
+      "nonvacuity_class": "conditional-on-open-problem"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.IsBadForM3",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.IsBadForM7",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ShiftWorks",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.analytic_large_sieve_gallagher",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.badCountM3",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.badCountM7",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystem",
+      "justification": "phi(c)/2 is exact for c>=3 since phi(c) is even. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystem",
+      "justification": "phi(c)/2 is exact for c>=3 since phi(c) is even. Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystemTuple",
+      "justification": "phi(c)/2 is exact for each c>=3 in C. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystemTuple",
+      "justification": "phi(c)/2 is exact for each c>=3 in C. Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_shiftsUpTo",
+      "justification": "(K+1)/4 is the intended floor count. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.converse_counterexample_17_7",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_11",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_11",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_19",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_19",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_23",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_7",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehInnerM3",
+      "justification": "4*r*q1*q2 - 3 >= 5 for r,q1>=1 and prime q2; the range is empty if r*q1=0, and (N+3)/(4 r q1) is the intended floor. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehInnerM3",
+      "justification": "4*r*q1*q2 - 3 >= 5 for r,q1>=1 and prime q2; the range is empty if r*q1=0, and (N+3)/(4 r q1) is the intended floor. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehInnerM7",
+      "justification": "4*r*q1*q2 - 7 >= 1 for r,q1>=1 and prime q2 >= 2; the range is empty if r*q1=0, and (N+7)/(4 r q1) is the intended floor. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehInnerM7",
+      "justification": "4*r*q1*q2 - 7 >= 1 for r,q1>=1 and prime q2 >= 2; the range is empty if r*q1=0, and (N+7)/(4 r q1) is the intended floor. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehRemovedCount",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehSieveDensity",
+      "justification": "Filtered to primes, so (l:R)-1 >= 1. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehSieveDensity",
+      "justification": "Filtered to primes, so (l:R)-1 >= 1. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehSieveProduct",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehSurvivors",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.eh_local_sieve_geometry",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.eh_local_sieve_geometry",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.eh_two_sided_k7",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCountM3_iff",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCountM7_iff",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCounts_of_mod_168",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_totient_of_odd_ge_three",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_halfSystem_superset",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.halfSystem_counts_table2",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.largeSieveDenom",
+      "justification": "omega(l) < l is a hypothesis, so l-omega(l)>0. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.largeSieveDenom",
+      "justification": "omega(l) < l is a hypothesis, so l-omega(l)>0. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.leastShift",
+      "justification": "ENat iInf over an empty set is top, the intended value when no shift works. Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_gt_seven_iff",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_gt_seven_iff_badCount_zero",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_of_mod_four_eq_three",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.lemma_involution",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.lemma_involution_halfSystem",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.linearSieveF",
+      "justification": "s>1 in every use (s=(1-d)/(1/2-d)>2), so log(s-1) is the genuine logarithm. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.linearSieveF",
+      "justification": "s>1 in every use (s=(1-d)/(1/2-d)>2), so log(s-1) is the genuine logarithm. Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.linearSieve_param_lower",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_first_ap",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_first_ap",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_first_primes",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_first_primes",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.mertens_first_primes",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_ap",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_ap",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_primes",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_primes",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.mertens_second_primes",
+      "justification": "Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.montgomery_arithmetic_large_sieve",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.neg_ne_self_units_of_odd",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.odd_badCountM7_of_nonresidue",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_lem1_involution",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_lem1_involution",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_prop4_eh_lower",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_setup_and_examples",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_setup_and_examples",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.proposition_eh_lower_bound_k7",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shift3_fail_iff",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shift7_fail_iff_of_mod24",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.shiftDenom",
+      "justification": "shiftDenom p c = (p+c)/4 is exact whenever 4|p+c, which every caller requires; otherwise it sits inside a false conjunct. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "justification": "4*x - p is guarded by p < 4*x in the same conclusion. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "justification": "4*x - p is guarded by p < 4*x in the same conclusion. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shiftsUpTo",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.singularSeries",
+      "justification": "1-1/l > 0 for primes l, so rpow of a positive base. Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.singularSeries",
+      "justification": "1-1/l > 0 for primes l, so rpow of a positive base. Subtraction is either in R (1/2-delta, l-1, 1-1/l, l-omega(l)) after explicit casts, or Nat subtraction guarded so it cannot truncate (4x-p with p<4x, 4 r q1 q2-c with 4 r q1 q2 >= 8 > c on the nonempty range)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "justification": "Real.log/Real.sqrt/iInf only reach junk at log of <=1, sqrt of negatives, or an empty infimum; every use is guarded by N>=3 (or N>=16, z>=8, x>=2) so arguments exceed 1, and leastShift is valued in ENat where empty iInf = top is the intended meaning."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.two_unit_fraction_iff_coprime",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.typeIIFailSet",
+      "justification": "Nat % is used only for congruence tests (p mod 4, 24, 168, residues mod c or l) with positive literal or prime moduli; no x % 0 junk path is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.typeIIWorks_gives_solution",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_1129",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_3361",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_73",
+      "justification": "Division here is either over Q/R with a provably nonzero denominator in context (p prime, log N>0 for N>=3, l-1>0 for primes l, l-omega(l)>0) or Nat floor division that is exact or is the intended floor (shiftDenom under 4|p+c, phi(c)/2 with phi(c) even, (K+1)/4 as a floor count)."
+    }
+  ]
+}

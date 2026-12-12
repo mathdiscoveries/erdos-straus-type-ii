@@ -11,3 +11,4 @@ public import ErdosStrausTypeII.LargeSieve
 public import ErdosStrausTypeII.MertensAP
 public import ErdosStrausTypeII.RankinAndMain
 public import ErdosStrausTypeII.ConditionalEHLower
+public import ErdosStrausTypeII.PaperDraft2

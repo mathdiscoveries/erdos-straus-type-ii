@@ -25,13 +25,15 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 preprint. Covers 3/4 proved main results (Lemma 1, Theorem 2,
+      Companion preprint. Covers 3/4 proved main results (Lemma 1, Theorem 2,
       Corollary 3) without external hypotheses in pure-kernel Lean 4 plus 1/4 (Proposition 4)
       as a pure-kernel Lean 4 reduction given the two atomic external sieve hypotheses
       LinearSieveUnderEHHyp and SelbergDim52Hyp (63 compared theorems in this repository;
-      151/151 audited declarations in ErdosStrausTypeII/VerifyDraft2.lean). Secondary Python
-      checks through 2^24 are separated as external certificates in Section 4 of the
-      companion paper; Conjecture 5 remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+      152 public theorems and lemmas explicitly listed in ErdosStrausTypeII/Verify.lean and
+      ErdosStrausTypeII/VerifyDraft2.lean). Secondary Python checks through 2^24 are
+      separated as external certificates in Section 4 of the companion paper; Conjecture 5
+      remains open. Generated and checked by AI systems. No human mathematician has yet
+      refereed the proof.
   - title: "Counting the number of solutions to the Erdős–Straus equation on unit fractions"
     authors:
       - "Christian Elsholtz"
@@ -43,6 +45,17 @@ sources:
     note: >-
       Establishes the Section 2 Type I and Type II divisor classification and denominator
       range p/4 < x <= 3p/4 independently formalized in ErdosStrausTypeII.DefsAndBranches.
+  - title: "Sieve dimension and search depth for the Erdős–Straus conjecture, n ≡ 1 (mod 24)"
+    authors:
+      - "Benjamin Dahan"
+    id: "https://arxiv.org/abs/2608.24035"
+    type: paper
+    location: "https://arxiv.org/abs/2608.24035"
+    relationship: background
+    note: >-
+      Full text read (arXiv:2608.24035v2). Establishes the fixed-shift criterion,
+      shift-3 characterization, single-shift bounds at shift 7 (Theorem 4.15), and the
+      fixed-depth large-sieve theorem (Theorem 4.3) transposed to fixed shifts in Theorem 2.
   - title: "Composite witness sieves, Kneser–Plancherel containers, and the exponent 5/7 for the Erdős–Straus conjecture"
     authors:
       - "Benjamin Dahan"
@@ -95,22 +108,89 @@ sources:
     location: "https://doi.org/10.1090/coll/057"
     relationship: background
     note: >-
-      Standard sieve monograph motivating the linear-sieve lower bound (Chapter 11,
-      LinearSieveUnderEHHyp under Elliott-Halberstam) and Selberg's dimension-5/2
-      upper-bound sieve (SelbergDim52Hyp) parameterized explicitly in Proposition 4.
+      Metadata and monograph chapter listing checked; book not read in full. Standard
+      sieve monograph motivating the linear-sieve lower bound (LinearSieveUnderEHHyp
+      under Elliott-Halberstam) and Selberg's dimension-5/2 upper-bound sieve
+      (SelbergDim52Hyp) parameterized explicitly in Proposition 4.
+  - title: "A Divisor Parametrization for the Erdős–Straus Conjecture"
+    authors:
+      - "Manuel Bello-Hernández"
+      - "Manuel Benito"
+      - "Emilio Fernández"
+    id: "https://arxiv.org/abs/2606.10922"
+    type: paper
+    location: "Preprint, arXiv:2606.10922v1 (2026)"
+    relationship: background
+    note: "Full text read. Scaled divisor parametrization for n = 1 (mod 4) cited as background in the companion paper."
+  - title: "Primes represented by shifted quadratic forms: on primitivity and congruence classes"
+    authors:
+      - "Elena Fuchs"
+      - "Catherine Hsu"
+      - "James Rickards"
+      - "Damaris Schindler"
+      - "Katherine E. Stange"
+    id: "https://arxiv.org/abs/2504.20289"
+    type: paper
+    location: "Preprint, arXiv:2504.20289v1 (2025)"
+    relationship: background
+    note: "Full text read. Background reference on primes represented by shifted quadratic forms and local primitivity cited in the companion paper."
+  - title: "Primes of the type phi(x, y) + A where phi is a quadratic form"
+    authors:
+      - "Henryk Iwaniec"
+    id: "https://doi.org/10.4064/aa-21-1-203-234"
+    type: paper
+    location: "Acta Arithmetica 21 (1972), 203-234"
+    relationship: background
+    note: "Full text read (EuDML scan). Background sieve reference cited in the companion paper."
+  - title: "The large sieve"
+    authors:
+      - "Hugh L. Montgomery"
+      - "Robert C. Vaughan"
+    id: "https://doi.org/10.1112/S0025579300004708"
+    type: paper
+    location: "Mathematika 20 (1973), 119-134"
+    relationship: background
+    note: "Metadata and standard literature summary only; journal text not re-read in full. Historical background attribution for the sharp arithmetic large sieve cited in the companion paper."
+  - title: "The Erdős–Straus conjecture: New modular equations and checking up to N = 10^17"
+    authors:
+      - "Serge E. Salez"
+    id: "https://arxiv.org/abs/1406.6307"
+    type: paper
+    location: "Preprint, arXiv:1406.6307v1 (2014)"
+    relationship: background
+    note: "Abstract and main modular-filter description inspected; not read in full. Modular-filter verification up to 10^17 cited as background in the companion paper."
+  - title: "On 4/n = 1/x + 1/y + 1/z and Iwaniec' Half Dimensional Sieve"
+    authors:
+      - "Jürgen W. Sander"
+    id: "https://doi.org/10.1006/jnth.1994.1008"
+    type: paper
+    location: "Journal of Number Theory 46 (1994), 123-136"
+    relationship: background
+    note: "zbMATH Open review read only; journal text paywalled and not read. Background half-dimensional sieve lower bound cited in the companion paper."
+  - title: "On a problem of Erdős, Straus and Schinzel"
+    authors:
+      - "Robert C. Vaughan"
+    id: "https://doi.org/10.1112/S0025579300002886"
+    type: paper
+    location: "Mathematika 17 (1970), 193-198"
+    relationship: background
+    note: "Secondary summary via Elsholtz and Tao (2013); journal text not read. Exceptional-set bound for the Erdos-Straus conjecture cited as background in the companion paper."
 
 status:
   scope: >-
-    All 63 compared theorems in comparator.json (and all ErdosStrausTypeII modules in this
-    repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry,
-    zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound];
-    all 151/151 public declarations of the companion manuscript snapshot are axiom-audited
-    in ErdosStrausTypeII/VerifyDraft2.lean. Lemma 1, Theorem 2 (including from-scratch
+    All 63 compared theorems in comparator.json (and all ErdosStrausTypeII library modules in
+    this repository) compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry
+    in Solution.lean and the audited library modules, zero native_decide, and only standard
+    axioms [propext, Classical.choice, Quot.sound]; all 152 public theorems and lemmas
+    explicitly listed in ErdosStrausTypeII/Verify.lean (identical list in
+    ErdosStrausTypeII/VerifyDraft2.lean) are axiom-audited (separate from
+    the library's public definitions and structures). Lemma 1, Theorem 2 (including from-scratch
     Gallagher-Montgomery large sieve and Mertens AP proofs), and Corollary 3 require zero
     external hypotheses; Proposition 4 (proposition_eh_lower_bound_k7, eh_two_sided_k7,
     paper_prop4_eh_lower) is parameterized solely by the two atomic sieve hypotheses
-    LinearSieveUnderEHHyp and SelbergDim52Hyp. sorry_count does not count the sorry bodies
-    of the statements in Challenge.lean, which Solution.lean proves. Conjecture 5 remains open.
+    LinearSieveUnderEHHyp and SelbergDim52Hyp. sorry_count does not count the intentional
+    Palomar Comparator sorry placeholders in Challenge.lean, against which Comparator checks
+    Solution.lean. Conjecture 5 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -120,29 +200,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 4 proved main results and the full abstract inventory against the Google-formalized Lean library and companion version 2 manuscript."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization with from-scratch Gallagher-Montgomery large sieve and Mertens in arithmetic progressions."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library; Challenge.lean retains Palomar Comparator sorry placeholders, and independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
   spend_usd: "not tracked"
-  notes: "AI systems generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Proposition 4 (paper_prop4_eh_lower) takes the two atomic external sieve hypotheses LinearSieveUnderEHHyp (under the open Elliott-Halberstam conjecture) and SelbergDim52Hyp explicitly as Lean premises rather than deriving Iwaniec's linear sieve and Selberg's dim-5/2 sieve inside Lean; Lemma 1, Theorem 2, and Corollary 3 have zero divergences and require zero external hypotheses. Secondary Python checks through 2^24 are separated in Section 4 as Cert Only, and Conjecture 5 remains explicitly open."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents"
-  notes: >-
-    All 3/4 proved main results without external hypotheses plus 1/4 (Proposition 4) given
-    LinearSieveUnderEHHyp and SelbergDim52Hyp passed a blind cross-family OpenAI Codex
-    statement-fidelity audit against the Google-formalized Lean library and companion
-    version 2 manuscript, together with axiom verification across all 63 compared theorems
-    and all 151/151 declarations in ErdosStrausTypeII/VerifyDraft2.lean. No human
-    mathematician has yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "Checked via ErdosStrausTypeII/Verify.lean and ErdosStrausTypeII/VerifyDraft2.lean (zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only). No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ErdosStrausTypeII"
@@ -399,5 +472,3 @@ alignment:
       lean: "ErdosStrausTypeII.eh_two_sided_k7"
       module: "Solution"
       status: proved
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Christian Elsholtz, Benjamin Dahan, Patrick X. Gallagher, and Hugh L. Montgomery and cited authors in sources."

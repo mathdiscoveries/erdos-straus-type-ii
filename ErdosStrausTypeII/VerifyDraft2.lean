@@ -181,3 +181,4 @@ Prints the Lean 4 kernel axioms used by 100% of public theorems and lemmas in
 #print axioms ErdosStrausTypeII.paper_cor3_leastShift_tail
 #print axioms ErdosStrausTypeII.paper_prop4_eh_lower
 #print axioms ErdosStrausTypeII.paper_setup_and_examples
+#print axioms ErdosStrausTypeII.HalfSystem.ext

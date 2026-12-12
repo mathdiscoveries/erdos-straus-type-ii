@@ -111,6 +111,8 @@ def LinearSieveUnderEHHyp : Prop :=
       let s : ℝ := (1 - δ) / (1 / 2 - δ)
       (1 / 32 : ℝ) * ((N : ℝ) / Real.log (N : ℝ)) * ehSieveProduct z * linearSieveF s ≤
         (ehSurvivors N z).card
+def NoLinearSieveUnderEH : Prop :=
+  ¬ LinearSieveUnderEHHyp
 noncomputable def ehTwoBadM3 (N : ℕ) (z : ℝ) : Finset ℕ :=
   (ehSurvivors N z).filter (fun p => badCountM3 (shiftDenom p 3) = 2)
 noncomputable def ehTwoBadM7 (N : ℕ) (z : ℝ) : Finset ℕ :=
@@ -138,6 +140,8 @@ def SelbergDim52Hyp : Prop :=
         ((ehInnerM7 N r q₁ ((N : ℝ) ^ (1 / 10 : ℝ))).card : ℝ) ≤
           C_Sel * singularSeries (r * q₁) * (((N : ℝ) + 7) / (4 * (r : ℝ) * (q₁ : ℝ))) /
             (Real.log (N : ℝ)) ^ (5 / 2 : ℝ)
+def NoLinearSieveAndSelberg : Prop :=
+  ¬ (LinearSieveUnderEHHyp ∧ SelbergDim52Hyp)
 
 theorem paper_lem1_involution :
     (∀ (c : ℕ) [NeZero c], c % 4 = 3 →

@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "ErdosStrausTypeII/fidelity.json",
+      "source_sha256": "168e60e079fbec3eec478851a560fc3b34ae77d17a10a97802223918145af063",
+      "source_lines": 1309,
+      "reader_sha256": "855ebdc22ca2fe8fb4ae4623e980f8b04a36012a37a99427fb6c0cff0b982af4",
+      "reader_lines": 1229,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ErdosStrausTypeII/receipt.json",
+      "source_sha256": "1f2dd33add5567746687612183d60e248ae47869b2aaae3fd0236a76e073b0d9",
+      "source_lines": 6282,
+      "reader_sha256": "67e1329dfb15bad9ec5cc7ebfee1f376bbc42e41972e8ab2744697f7c46842bf",
+      "reader_lines": 6260,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "586ee8454d7a177314534e229d511687229b0097cb01adc75e418c93b083f5e1",
+      "source_lines": 39,
+      "reader_sha256": "c7ddd7d80d4467a29e5cf604e4cf8357d3dfff160200bd1126a684fec8b9d115",
+      "reader_lines": 41,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "02e8f293c0ce234811a9c657fee30d1c2364f16d150de21ed7b53781349231e8",
+      "source_lines": 474,
+      "reader_sha256": "0561f4a622be590246b44ce2632776d26482ee7a258088837cd82b7175550199",
+      "reader_lines": 474,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

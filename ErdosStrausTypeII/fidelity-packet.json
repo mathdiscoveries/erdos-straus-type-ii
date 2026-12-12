@@ -1,0 +1,1634 @@
+{
+  "schema_version": 1,
+  "kind": "fidelity-packet",
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ErdosStrausTypeII.analytic_large_sieve_gallagher",
+      "statement": "\u2200 (a : \u2115 \u2192 \u2102) (N Q : \u2115), 1 \u2264 N \u2192 1 \u2264 Q \u2192 \u2211 q \u2208 Finset.Icc 1 Q, \u2211 r \u2208 Finset.range q with r.Coprime q, \u2016ErdosStrausTypeII.expPoly a N (\u2191r / \u2191q)\u2016 ^ 2 \u2264 (\u2191Q ^ 2 + Real.pi * \u2191N) * \u2211 n \u2208 Finset.Icc 1 N, \u2016a n\u2016 ^ 2",
+      "statement_sha256": "2e7ba38f9dd2d27d787c2879a5fdd1c1ac377cec7693ac4049937c161cfad4da",
+      "statement_typed": "\u2200 (a : \u2115 \u2192 \u2102) (N Q : \u2115), 1 \u2264 N \u2192 1 \u2264 Q \u2192 \u2211 q \u2208 Finset.Icc 1 Q, \u2211 r \u2208 Finset.range q with r.Coprime q, \u2016ErdosStrausTypeII.expPoly a N ((\u2191r : \u211d) / (\u2191q : \u211d))\u2016 ^ 2 \u2264 ((\u2191Q : \u211d) ^ 2 + Real.pi * (\u2191N : \u211d)) * \u2211 n \u2208 Finset.Icc 1 N, \u2016a n\u2016 ^ 2",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.card_halfSystem",
+      "statement": "\u2200 {c : \u2115} [NeZero c], c % 2 = 1 \u2192 3 \u2264 c \u2192 Fintype.card (ErdosStrausTypeII.HalfSystem c) = 2 ^ (c.totient / 2)",
+      "statement_sha256": "bb6fa6ff5e097d62fc9e6f16e157679abd117869579ffeb94a7e478eaa326c3c"
+    },
+    {
+      "name": "ErdosStrausTypeII.card_halfSystemTuple",
+      "statement": "\u2200 (C : Finset \u2115), (\u2200 c \u2208 C, c % 4 = 3) \u2192 Fintype.card (ErdosStrausTypeII.HalfSystemTuple C) = \u220f c \u2208 C, 2 ^ (c.totient / 2)",
+      "statement_sha256": "3fb6e29b8d5144576f3d498548e3bc522522131c93fd203b48cc8a91240dd51f"
+    },
+    {
+      "name": "ErdosStrausTypeII.card_shiftsUpTo",
+      "statement": "\u2200 (K : \u2115), (ErdosStrausTypeII.shiftsUpTo K).card = (K + 1) / 4",
+      "statement_sha256": "0d611f9b86bc369e859ef070627ae7fb53854ae54c8c6b8eab92df256e091460"
+    },
+    {
+      "name": "ErdosStrausTypeII.converse_counterexample_17_7",
+      "statement": "Nat.Prime 17 \u2227 ErdosStrausTypeII.shiftDenom 17 7 = 6 \u2227 4 / 17 = 1 / 6 + 1 / 17 + 1 / 102 \u2227 ErdosStrausTypeII.TypeIIWorks 17 7 \u2227 \u2200 (q\u2081 q\u2082 : \u2115), Nat.Prime q\u2081 \u2192 Nat.Prime q\u2082 \u2192 q\u2081 \u2223 ErdosStrausTypeII.shiftDenom 17 7 \u2192 q\u2082 \u2223 ErdosStrausTypeII.shiftDenom 17 7 \u2192 \u00ac7 \u2223 q\u2081 + q\u2082",
+      "statement_sha256": "3de1191bac634a4c56e3c8e5b757be27b47a706d585bfc1ce59db8d9c7a6d6a6"
+    },
+    {
+      "name": "ErdosStrausTypeII.coprime_shiftDenom_of_lt",
+      "statement": "\u2200 {p c : \u2115}, Nat.Prime p \u2192 0 < c \u2192 c < p \u2192 4 \u2223 p + c \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c",
+      "statement_sha256": "2099d1439e675ea9c7f4240703bac8f7482f5e47cea4deef9b29902560d4637a"
+    },
+    {
+      "name": "ErdosStrausTypeII.coprime_shift_prod_of_le_two_mul",
+      "statement": "\u2200 {p c : \u2115}, Nat.Prime p \u2192 5 \u2264 p \u2192 0 < c \u2192 c \u2264 2 * p \u2192 4 \u2223 p + c \u2192 c.Coprime (p * ErdosStrausTypeII.shiftDenom p c) \u2227 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2227 \u00acp \u2223 ErdosStrausTypeII.shiftDenom p c",
+      "statement_sha256": "e31f43d2278d3f644726ce4f7b740599723d1f4cc6ba9038fa6f3f7cad9c4210"
+    },
+    {
+      "name": "ErdosStrausTypeII.corollary_k_gt_11",
+      "statement": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 11 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(5 / 2))",
+      "statement_sha256": "bdc8745123e2d7f7ed105704f33c443659d92a50797448eeff11145e1aa174ed",
+      "statement_typed": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 11 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(5 / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.corollary_k_gt_19",
+      "statement": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 19 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(7 / 2))",
+      "statement_sha256": "5af2322b80dd8f0a3df4b0aad464ad01b5110cd21960bcc6b5cb3bc7263aa9c9",
+      "statement_typed": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 19 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(7 / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.corollary_k_gt_23",
+      "statement": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 23 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-4)",
+      "statement_sha256": "09b9c5173bb81a35c89aa9c4d3a7d8d042ea6514b3b6e10d9f3f362baaf8303f",
+      "statement_typed": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 23 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-4)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.corollary_k_gt_7",
+      "statement": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-2)",
+      "statement_sha256": "a636753f566a41cc54976550411298dce7efc1f4cba218c7d1c84817aa732464",
+      "statement_typed": "\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "statement": "\u2200 {K : \u2115}, 3 \u2264 K \u2192 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount K N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(1 + \u2191((K + 1) / 4) / 2))",
+      "statement_sha256": "19665a824c1ab593d94d2c0ef8a8d94273758612b8cc85acb856218d3346b3e8",
+      "statement_typed": "\u2200 {K : \u2115}, 3 \u2264 K \u2192 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount K N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(1 + (\u2191((K + 1) / 4) : \u211d) / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "statement": "\u2200 {N : \u2115},\n  16 \u2264 N \u2192\n    \u2200 {\u03b4 : \u211d},\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 10 \u2192\n          have z := \u2191N ^ (1 / 2 - \u03b4);\n          have z\u2080 := \u2191N ^ (1 / 10);\n          (ErdosStrausTypeII.ehTwoBadM3 N z).card \u2264 \u2211 r \u2208 Finset.Icc 1 \u230a\u2191N ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 3 = 1, \u2211 q\u2081 \u2208 Finset.Icc \u2308z\u2309\u208a \u230a\u221a\u2191N\u230b\u208a with Nat.Prime q\u2081, (ErdosStrausTypeII.ehInnerM3 N r q\u2081 z\u2080).card",
+      "statement_sha256": "fbbc957914860318327fdec6b4a9fd66a6cd857f0bc1bb2c51ef5c17871e4445",
+      "statement_typed": "\u2200 {N : \u2115},\n  16 \u2264 N \u2192\n    \u2200 {\u03b4 : \u211d},\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 10 \u2192\n          have z := (\u2191N : \u211d) ^ (1 / 2 - \u03b4);\n          have z\u2080 := (\u2191N : \u211d) ^ (1 / 10);\n          (ErdosStrausTypeII.ehTwoBadM3 N z).card \u2264 \u2211 r \u2208 Finset.Icc 1 \u230a(\u2191N : \u211d) ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 3 = 1, \u2211 q\u2081 \u2208 Finset.Icc \u2308z\u2309\u208a \u230a\u221a(\u2191N : \u211d)\u230b\u208a with Nat.Prime q\u2081, (ErdosStrausTypeII.ehInnerM3 N r q\u2081 z\u2080).card",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "statement": "\u2200 {N : \u2115},\n  16 \u2264 N \u2192\n    \u2200 {\u03b4 : \u211d},\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 10 \u2192\n          have z := \u2191N ^ (1 / 2 - \u03b4);\n          have z\u2080 := \u2191N ^ (1 / 10);\n          (ErdosStrausTypeII.ehTwoBadM7 N z).card \u2264 \u2211 r \u2208 Finset.Icc 1 \u230a\u2191N ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 7 = 1 \u2228 \u2113 % 7 = 2 \u2228 \u2113 % 7 = 4, \u2211 q\u2081 \u2208 Finset.Icc \u2308z\u2309\u208a \u230a\u221a\u2191N\u230b\u208a with Nat.Prime q\u2081, (ErdosStrausTypeII.ehInnerM7 N r q\u2081 z\u2080).card",
+      "statement_sha256": "032e7e1bb2baa6c314582aff7a7a93bd99b95cb4244d6e9af8df0aa7e9880314",
+      "statement_typed": "\u2200 {N : \u2115},\n  16 \u2264 N \u2192\n    \u2200 {\u03b4 : \u211d},\n      0 < \u03b4 \u2192\n        \u03b4 < 1 / 10 \u2192\n          have z := (\u2191N : \u211d) ^ (1 / 2 - \u03b4);\n          have z\u2080 := (\u2191N : \u211d) ^ (1 / 10);\n          (ErdosStrausTypeII.ehTwoBadM7 N z).card \u2264 \u2211 r \u2208 Finset.Icc 1 \u230a(\u2191N : \u211d) ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 7 = 1 \u2228 \u2113 % 7 = 2 \u2228 \u2113 % 7 = 4, \u2211 q\u2081 \u2208 Finset.Icc \u2308z\u2309\u208a \u230a\u221a(\u2191N : \u211d)\u230b\u208a with Nat.Prime q\u2081, (ErdosStrausTypeII.ehInnerM7 N r q\u2081 z\u2080).card",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.eh_local_sieve_geometry",
+      "statement": "\u2200 {\u2113 : \u2115}, Nat.Prime \u2113 \u2192 (\u2113 = 5 \u2192 ErdosStrausTypeII.ehRemovedCount 5 = 2 \u2227 ErdosStrausTypeII.ehSieveDensity 5 = 1 / 2 \u2227 -3 \u2260 -7) \u2227 (7 < \u2113 \u2192 -3 \u2260 -7 \u2227 -3 \u2260 0 \u2227 -7 \u2260 0 \u2227 ErdosStrausTypeII.ehRemovedCount \u2113 \u2264 2 \u2227 ErdosStrausTypeII.ehSieveDensity \u2113 \u2264 2 / (\u2191\u2113 - 1) \u2227 ErdosStrausTypeII.ehSieveDensity \u2113 < 1)",
+      "statement_sha256": "57734401a3f9ffc4730f293fc449eb978288120578fbafa2963daafeef0b83fa",
+      "statement_typed": "\u2200 {\u2113 : \u2115}, Nat.Prime \u2113 \u2192 (\u2113 = 5 \u2192 ErdosStrausTypeII.ehRemovedCount 5 = 2 \u2227 ErdosStrausTypeII.ehSieveDensity 5 = 1 / 2 \u2227 -3 \u2260 -7) \u2227 (7 < \u2113 \u2192 -3 \u2260 -7 \u2227 -3 \u2260 0 \u2227 -7 \u2260 0 \u2227 ErdosStrausTypeII.ehRemovedCount \u2113 \u2264 2 \u2227 ErdosStrausTypeII.ehSieveDensity \u2113 \u2264 2 / ((\u2191\u2113 : \u211d) - 1) \u2227 ErdosStrausTypeII.ehSieveDensity \u2113 < 1)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.eh_two_sided_k7",
+      "statement": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2080 : \u211d) (C\u2080 : \u211d), 0 < c\u2080 \u2227 0 < C\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * \u2191N * Real.log \u2191N ^ (-2) \u2264 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2227 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2264 C\u2080 * \u2191N * Real.log \u2191N ^ (-2)",
+      "statement_sha256": "43c485e54daa966090db2e4970b80b7c62f431bbad58b6b5e000653a935c7f9a",
+      "statement_typed": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2080 : \u211d) (C\u2080 : \u211d), 0 < c\u2080 \u2227 0 < C\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2) \u2264 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2227 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2264 C\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.even_badCountM3_iff",
+      "statement": "\u2200 {n : \u2115}, 0 < n \u2192 \u00ac3 \u2223 n \u2192 (Even (ErdosStrausTypeII.badCountM3 n) \u2194 n % 3 = 1)",
+      "statement_sha256": "f96b81ee69d9101bfceffa9b0d830867bc3b8db65231e34c710283ff802863ff"
+    },
+    {
+      "name": "ErdosStrausTypeII.even_badCountM7_iff",
+      "statement": "\u2200 {n : \u2115}, 0 < n \u2192 \u00ac7 \u2223 n \u2192 (Even (ErdosStrausTypeII.badCountM7 n) \u2194 n % 7 = 1 \u2228 n % 7 = 2 \u2228 n % 7 = 4) \u2227 (Odd (ErdosStrausTypeII.badCountM7 n) \u2194 n % 7 = 3 \u2228 n % 7 = 5 \u2228 n % 7 = 6)",
+      "statement_sha256": "85c5d6acaad14b522aab3d011ccc60c0edca06ac9a5a11ec347e5695e408d1a0"
+    },
+    {
+      "name": "ErdosStrausTypeII.even_badCounts_of_mod_168",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121 \u2192 ErdosStrausTypeII.shiftDenom p 3 % 6 = 1 \u2227 (ErdosStrausTypeII.shiftDenom p 7 % 7 = 1 \u2228 ErdosStrausTypeII.shiftDenom p 7 % 7 = 2 \u2228 ErdosStrausTypeII.shiftDenom p 7 % 7 = 4) \u2227 2 \u2223 ErdosStrausTypeII.shiftDenom p 7 \u2227 \u00ac3 \u2223 ErdosStrausTypeII.shiftDenom p 7 \u2227 Even (ErdosStrausTypeII.badCountM3 (ErdosStrausTypeII.shiftDenom p 3)) \u2227 Even (ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7))",
+      "statement_sha256": "2e3cbcf4142b99a8631da04f5906ad5549f63bdd79bed045285b5d20f06afb37"
+    },
+    {
+      "name": "ErdosStrausTypeII.even_totient_of_odd_ge_three",
+      "statement": "\u2200 {c : \u2115} [NeZero c], c % 2 = 1 \u2192 3 \u2264 c \u2192 2 \u2223 c.totient",
+      "statement_sha256": "5dd5088bca492222db18242e708c1041b0377042fad86e3370f19ece51eb063e"
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "statement": "\u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 q\u2081 \u2208 Finset.Icc \u2308\u2191N ^ (1 / 2 - \u03b4)\u2309\u208a \u230a\u221a\u2191N\u230b\u208a with Nat.Prime q\u2081, 1 / \u2191q\u2081 \u2264 5 * \u03b4",
+      "statement_sha256": "d55d97a203af08e0ad3baca00e845882f4b2f91bfac042a71c2a0385e7a5dd1f",
+      "statement_typed": "\u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 q\u2081 \u2208 Finset.Icc \u2308(\u2191N : \u211d) ^ (1 / 2 - \u03b4)\u2309\u208a \u230a\u221a(\u2191N : \u211d)\u230b\u208a with Nat.Prime q\u2081, 1 / (\u2191q\u2081 : \u211d) \u2264 5 * \u03b4",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "statement": "\u2203 (c_V : \u211d), 0 < c_V \u2227 \u2200 (z : \u211d), 8 \u2264 z \u2192 c_V / Real.log z \u2264 ErdosStrausTypeII.ehSieveProduct z",
+      "statement_sha256": "6ee772c6f9ca5105d04d548859164ccceba7fc20ba7176f475a00b37b4803aea"
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "statement": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 \u2203 (c\u2081 : \u211d), 0 < c\u2081 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2081 * \u03b4 * \u2191N / Real.log \u2191N ^ 2 \u2264 \u2191(ErdosStrausTypeII.ehSurvivors N (\u2191N ^ (1 / 2 - \u03b4))).card",
+      "statement_sha256": "b933d63b073f65640cd7af67281b4510750d37c911ac73c8014619bd9f817b40",
+      "statement_typed": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 \u2203 (c\u2081 : \u211d), 0 < c\u2081 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2081 * \u03b4 * (\u2191N : \u211d) / Real.log (\u2191N : \u211d) ^ 2 \u2264 (\u2191(ErdosStrausTypeII.ehSurvivors N ((\u2191N : \u211d) ^ (1 / 2 - \u03b4))).card : \u211d)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "statement": "\u2203 (C_r3 : \u211d), 0 < C_r3 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 r \u2208 Finset.Icc 1 \u230a\u2191N ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 3 = 1, ErdosStrausTypeII.singularSeries r / \u2191r \u2264 C_r3 * (\u03b4 * Real.log \u2191N) ^ (1 / 2)",
+      "statement_sha256": "1a297680fc9de666eb37b326d242fc67c51bb52fa0c8ac3a34d0587f286a83fa",
+      "statement_typed": "\u2203 (C_r3 : \u211d), 0 < C_r3 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 r \u2208 Finset.Icc 1 \u230a(\u2191N : \u211d) ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 3 = 1, ErdosStrausTypeII.singularSeries r / (\u2191r : \u211d) \u2264 C_r3 * (\u03b4 * Real.log (\u2191N : \u211d)) ^ (1 / 2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "statement": "\u2203 (C_r7 : \u211d), 0 < C_r7 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 r \u2208 Finset.Icc 1 \u230a\u2191N ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 7 = 1 \u2228 \u2113 % 7 = 2 \u2228 \u2113 % 7 = 4, ErdosStrausTypeII.singularSeries r / \u2191r \u2264 C_r7 * (\u03b4 * Real.log \u2191N) ^ (1 / 2)",
+      "statement_sha256": "1af93b150affe818335114ea8f0441811469fe3877389e61fdc214a4f31fce5c",
+      "statement_typed": "\u2203 (C_r7 : \u211d), 0 < C_r7 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2211 r \u2208 Finset.Icc 1 \u230a(\u2191N : \u211d) ^ (2 * \u03b4)\u230b\u208a with \u2200 \u2113 \u2208 r.primeFactors, \u2113 % 7 = 1 \u2228 \u2113 % 7 = 2 \u2228 \u2113 % 7 = 4, ErdosStrausTypeII.singularSeries r / (\u2191r : \u211d) \u2264 C_r7 * (\u03b4 * Real.log (\u2191N : \u211d)) ^ (1 / 2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_halfSystem_superset",
+      "statement": "\u2200 {c : \u2115} [NeZero c], c % 2 = 1 \u2192 3 \u2264 c \u2192 \u2200 (T : Finset (ZMod c)\u02e3), (\u2200 a \u2208 T, -a \u2209 T) \u2192 \u2203 (S : ErdosStrausTypeII.HalfSystem c), T \u2286 S.carrier",
+      "statement_sha256": "c213a76452f3e7fe027e8e5f121cad1cda02aaa6865aa917d97c36219adb922c"
+    },
+    {
+      "name": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "statement": "ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2082 : \u211d), 0 < c\u2082 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 \u2191(ErdosStrausTypeII.ehTwoBadM3 N (\u2191N ^ (1 / 2 - \u03b4))).card + \u2191(ErdosStrausTypeII.ehTwoBadM7 N (\u2191N ^ (1 / 2 - \u03b4))).card \u2264 c\u2082 * \u03b4 ^ (3 / 2) * \u2191N / Real.log \u2191N ^ 2",
+      "statement_sha256": "42a16cceb84f216119db030f683f7ac8658925a134632b82392fc115a87727e5",
+      "statement_typed": "ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2082 : \u211d), 0 < c\u2082 \u2227 \u2200 (\u03b4 : \u211d), 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.ehTwoBadM3 N ((\u2191N : \u211d) ^ (1 / 2 - \u03b4))).card : \u211d) + (\u2191(ErdosStrausTypeII.ehTwoBadM7 N ((\u2191N : \u211d) ^ (1 / 2 - \u03b4))).card : \u211d) \u2264 c\u2082 * \u03b4 ^ (3 / 2) * (\u2191N : \u211d) / Real.log (\u2191N : \u211d) ^ 2",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.halfSystem_counts_table2",
+      "statement": "2 ^ (Nat.totient 3 / 2) = 2 \u2227 2 ^ (Nat.totient 7 / 2) = 8 \u2227 2 ^ (Nat.totient 11 / 2) = 32 \u2227 2 ^ (Nat.totient 15 / 2) = 16 \u2227 2 ^ (Nat.totient 19 / 2) = 512 \u2227 2 ^ (Nat.totient 23 / 2) = 2048 \u2227 \u220f c \u2208 {3, 7, 11}, 2 ^ (c.totient / 2) = 512",
+      "statement_sha256": "17c2df52fc3655384e0da3bb39029449bfbee760d2890997ae3438ce862916ed"
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShiftGtCount_le_typeIIFailCount",
+      "statement": "\u2200 {K : \u2115}, 3 \u2264 K \u2192 \u2200 (N : \u2115), ErdosStrausTypeII.leastShiftGtCount K N \u2264 ErdosStrausTypeII.typeIIFailCount (ErdosStrausTypeII.shiftsUpTo K) N",
+      "statement_sha256": "ec9e39624a2046f0cc7b878bb5a83aa626f9e79b8ce83ed2aaa6806eaaf5e798"
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShift_gt_seven_iff",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 (7 < ErdosStrausTypeII.leastShift p \u2194 (p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121) \u2227 (\u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 3 \u2192 q % 3 = 1) \u2227 \u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 7 \u2192 q % 7 = 1 \u2228 q % 7 = 2 \u2228 q % 7 = 4)",
+      "statement_sha256": "d672282917f2da194f49bbbe27116cc6a339281809e0fb9be94e68c7e84e40de"
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShift_gt_seven_iff_badCount_zero",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121 \u2192 (7 < ErdosStrausTypeII.leastShift p \u2194 ErdosStrausTypeII.badCountM3 (ErdosStrausTypeII.shiftDenom p 3) = 0 \u2227 ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7) = 0)",
+      "statement_sha256": "1872b9bf71e4a24719c58ff78827836fe405bddb910f52d13c9e0c417f881cd6"
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShift_of_mod_four_eq_three",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 4 = 3 \u2192 ErdosStrausTypeII.leastShift p = 1",
+      "statement_sha256": "0aaa31a9127b7a7b76df0d4b4162b72553852007f40170ab5523f87d75e5437b"
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShift_two",
+      "statement": "ErdosStrausTypeII.leastShift 2 = 2",
+      "statement_sha256": "fd49b4aace6f601fb9d0f7b07b883a778ec5418bd07bf510ca028f5eb1333155"
+    },
+    {
+      "name": "ErdosStrausTypeII.lemma_involution",
+      "statement": "\u2200 {p c : \u2115} [inst : NeZero c], Nat.Prime p \u2192 p % 4 = 1 \u2192 c % 4 = 3 \u2192 c < p \u2192 \u00acErdosStrausTypeII.TypeIIWorks p c \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2227 \u2200 a \u2208 ErdosStrausTypeII.primeFactorResidues p c, -a \u2209 ErdosStrausTypeII.primeFactorResidues p c",
+      "statement_sha256": "b75f45fbed0ed024e2e65cb72830690228015d71346b641c7f0d659de36c3988"
+    },
+    {
+      "name": "ErdosStrausTypeII.lemma_involution_halfSystem",
+      "statement": "\u2200 {p c : \u2115} [inst : NeZero c], Nat.Prime p \u2192 p % 4 = 1 \u2192 c % 4 = 3 \u2192 c < p \u2192 \u00acErdosStrausTypeII.TypeIIWorks p c \u2192 \u2203 (S : ErdosStrausTypeII.HalfSystem c), ErdosStrausTypeII.primeFactorResidues p c \u2286 S.carrier",
+      "statement_sha256": "2aa6f77d32cce0a0c22b6f4e2724ba8c750880ea642c21cc9fe540f2fa221431"
+    },
+    {
+      "name": "ErdosStrausTypeII.linearSieve_param_lower",
+      "statement": "\u2200 {\u03b4 : \u211d},\n  0 < \u03b4 \u2192\n    \u03b4 < 1 / 10 \u2192\n      have s := (1 - \u03b4) / (1 / 2 - \u03b4);\n      s = 2 + 2 * \u03b4 / (1 - 2 * \u03b4) \u2227 2 < s \u2227 s < 4 \u2227 Real.exp Real.eulerMascheroniConstant / 2 * \u03b4 \u2264 ErdosStrausTypeII.linearSieveF s",
+      "statement_sha256": "8a8864bcff6ad39504858c88e2603c6103468a493aafe94568216a42f6a00b8b"
+    },
+    {
+      "name": "ErdosStrausTypeII.mertens_first_ap",
+      "statement": "\u2200 {q : \u2115} [NeZero q] {a : ZMod q}, IsUnit a \u2192 \u2203 (C\u2081 : \u211d), 0 \u2264 C\u2081 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p \u2227 \u2191p = a, Real.log \u2191p / \u2191p - Real.log x / \u2191q.totient| \u2264 C\u2081",
+      "statement_sha256": "a58e1991b6806d29101ad2e56b65732a9530315d1df474f11402b338de68301d",
+      "statement_typed": "\u2200 {q : \u2115} [NeZero q] {a : ZMod q}, IsUnit a \u2192 \u2203 (C\u2081 : \u211d), 0 \u2264 C\u2081 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p \u2227 (\u2191p : ZMod q) = a, Real.log (\u2191p : \u211d) / (\u2191p : \u211d) - Real.log x / (\u2191q.totient : \u211d)| \u2264 C\u2081",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 ZMod q",
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.mertens_first_primes",
+      "statement": "\u2203 (C\u2081 : \u211d), 0 \u2264 C\u2081 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p, Real.log \u2191p / \u2191p - Real.log x| \u2264 C\u2081",
+      "statement_sha256": "2b61bbb5e2c5aa6ea303b31ee2c679b0fddd8b6890d38babe0a79a3467c791a3",
+      "statement_typed": "\u2203 (C\u2081 : \u211d), 0 \u2264 C\u2081 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p, Real.log (\u2191p : \u211d) / (\u2191p : \u211d) - Real.log x| \u2264 C\u2081",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.mertens_second_ap",
+      "statement": "\u2200 {q : \u2115} [NeZero q] {a : ZMod q}, IsUnit a \u2192 \u2203 (C\u2082 : \u211d), 0 \u2264 C\u2082 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p \u2227 \u2191p = a, 1 / \u2191p - Real.log (Real.log x) / \u2191q.totient| \u2264 C\u2082",
+      "statement_sha256": "cb8ff955a01f609e4cf0e5a4753570079b4d61a089c3bbf3155b82420c7e366a",
+      "statement_typed": "\u2200 {q : \u2115} [NeZero q] {a : ZMod q}, IsUnit a \u2192 \u2203 (C\u2082 : \u211d), 0 \u2264 C\u2082 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p \u2227 (\u2191p : ZMod q) = a, 1 / (\u2191p : \u211d) - Real.log (Real.log x) / (\u2191q.totient : \u211d)| \u2264 C\u2082",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 ZMod q",
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "statement": "\u2203 (C : \u211d), 0 \u2264 C \u2227 \u2200 (a b : \u211d), 2 \u2264 a \u2192 a \u2264 b \u2192 |\u2211 p \u2208 Finset.Ioc \u230aa\u230b\u208a \u230ab\u230b\u208a with Nat.Prime p, 1 / \u2191p - Real.log (Real.log b / Real.log a)| \u2264 C / Real.log a",
+      "statement_sha256": "d1eeb7c64083f49c3ae682310a95520e125164e1dde4d6ad265ca9de17f73b80",
+      "statement_typed": "\u2203 (C : \u211d), 0 \u2264 C \u2227 \u2200 (a b : \u211d), 2 \u2264 a \u2192 a \u2264 b \u2192 |\u2211 p \u2208 Finset.Ioc \u230aa\u230b\u208a \u230ab\u230b\u208a with Nat.Prime p, 1 / (\u2191p : \u211d) - Real.log (Real.log b / Real.log a)| \u2264 C / Real.log a",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.mertens_second_primes",
+      "statement": "\u2203 (C\u2082 : \u211d), 0 \u2264 C\u2082 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p, 1 / \u2191p - Real.log (Real.log x)| \u2264 C\u2082",
+      "statement_sha256": "8e35d55f684487160dbcb96369a50efcfd47d30257b57214a370a30978d47122",
+      "statement_typed": "\u2203 (C\u2082 : \u211d), 0 \u2264 C\u2082 \u2227 \u2200 (x : \u211d), 2 \u2264 x \u2192 |\u2211 p \u2208 Finset.Icc 1 \u230ax\u230b\u208a with Nat.Prime p, 1 / (\u2191p : \u211d) - Real.log (Real.log x)| \u2264 C\u2082",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.montgomery_arithmetic_large_sieve",
+      "statement": "\u2200 (N Q : \u2115), 1 \u2264 N \u2192 1 \u2264 Q \u2192 \u2200 A \u2286 Finset.Icc 1 N, \u2200 (\u03a9 : (\u2113 : \u2115) \u2192 Finset (ZMod \u2113)), (\u2200 (\u2113 : \u2115), Nat.Prime \u2113 \u2192 \u2113 \u2264 Q \u2192 \u2200 n \u2208 A, \u2191n \u2209 \u03a9 \u2113) \u2192 (\u2200 (\u2113 : \u2115), Nat.Prime \u2113 \u2192 \u2113 \u2264 Q \u2192 (\u03a9 \u2113).card < \u2113) \u2192 \u2191A.card \u2264 (Real.pi * \u2191N + \u2191Q ^ 2) / ErdosStrausTypeII.largeSieveDenom Q fun (\u2113 : \u2115) => (\u03a9 \u2113).card",
+      "statement_sha256": "7ddcb759f93ee8f849c2f16947dfaba868d5f224867afdb48829274c8a91507e",
+      "statement_typed": "\u2200 (N Q : \u2115), 1 \u2264 N \u2192 1 \u2264 Q \u2192 \u2200 A \u2286 Finset.Icc 1 N, \u2200 (\u03a9 : (\u2113 : \u2115) \u2192 Finset (ZMod \u2113)), (\u2200 (\u2113 : \u2115), Nat.Prime \u2113 \u2192 \u2113 \u2264 Q \u2192 \u2200 n \u2208 A, (\u2191n : ZMod \u2113) \u2209 \u03a9 \u2113) \u2192 (\u2200 (\u2113 : \u2115), Nat.Prime \u2113 \u2192 \u2113 \u2264 Q \u2192 (\u03a9 \u2113).card < \u2113) \u2192 (\u2191A.card : \u211d) \u2264 (Real.pi * (\u2191N : \u211d) + (\u2191Q : \u211d) ^ 2) / ErdosStrausTypeII.largeSieveDenom Q fun (\u2113 : \u2115) => (\u03a9 \u2113).card",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 ZMod \u2113",
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.neg_ne_self_units_of_odd",
+      "statement": "\u2200 {c : \u2115} [NeZero c], c % 2 = 1 \u2192 3 \u2264 c \u2192 \u2200 (a : (ZMod c)\u02e3), -a \u2260 a",
+      "statement_sha256": "db6a572ffb477d65a50f64c3f5e943754a1707765aa44ed4ba2c28d676b82883"
+    },
+    {
+      "name": "ErdosStrausTypeII.odd_badCountM7_of_nonresidue",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 24 = 1 \u2192 p % 7 = 3 \u2228 p % 7 = 5 \u2228 p % 7 = 6 \u2192 Odd (ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7))",
+      "statement_sha256": "1740e911f10cfec13da5996ab9bf5e4ff30e03d2d320734c8ffc4eafcb2cb8a7"
+    },
+    {
+      "name": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "statement": "(\u2200 (K : \u2115), (ErdosStrausTypeII.shiftsUpTo K).card = (K + 1) / 4) \u2227 (\u2200 (K : \u2115), 3 \u2264 K \u2192 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount K N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(1 + \u2191((K + 1) / 4) / 2))) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-2)) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 11 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(5 / 2))) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 19 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-(7 / 2))) \u2227 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.leastShiftGtCount 23 N) \u2264 M * \u2191N * Real.log \u2191N ^ (-4)",
+      "statement_sha256": "86e65488eb8ab054dc4d3b9c621a8e23bf9011e3f1c237f72b6bd82e2b97ad0c",
+      "statement_typed": "(\u2200 (K : \u2115), (ErdosStrausTypeII.shiftsUpTo K).card = (K + 1) / 4) \u2227 (\u2200 (K : \u2115), 3 \u2264 K \u2192 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount K N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(1 + (\u2191((K + 1) / 4) : \u211d) / 2))) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2)) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 11 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(5 / 2))) \u2227 (\u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 19 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(7 / 2))) \u2227 \u2203 (M : \u211d), 0 < M \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.leastShiftGtCount 23 N) : \u211d) \u2264 M * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-4)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.paper_lem1_involution",
+      "statement": "(\u2200 (c : \u2115) [inst : NeZero c], c % 4 = 3 \u2192 2 \u2223 c.totient \u2227 (\u2200 (a : (ZMod c)\u02e3), -a \u2260 a) \u2227 (\u2200 (S : ErdosStrausTypeII.HalfSystem c), S.carrier.card = c.totient / 2 \u2227 S.carrier\u1d9c.card = c.totient / 2) \u2227 Fintype.card (ErdosStrausTypeII.HalfSystem c) = 2 ^ (c.totient / 2)) \u2227 \u2200 (p c : \u2115) [inst : NeZero c], Nat.Prime p \u2192 p % 4 = 1 \u2192 c % 4 = 3 \u2192 c < p \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2227 (\u2200 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, \u2203 u \u2208 ErdosStrausTypeII.primeFactorResidues p c, \u2191u = \u2191q) \u2227 (\u00acErdosStrausTypeII.TypeIIWorks p c \u2192 (\u2200 a \u2208 ErdosStrausTypeII.primeFactorResidues p c, -a \u2209 ErdosStrausTypeII.primeFactorResidues p c) \u2227 \u2203 (S : ErdosStrausTypeII.HalfSystem c), ErdosStrausTypeII.primeFactorResidues p c \u2286 S.carrier)",
+      "statement_sha256": "bc14a228f6d248ab17e0404bd829ea81ba6db5c1ddfff57672589632a43eb9af",
+      "statement_typed": "(\u2200 (c : \u2115) [inst : NeZero c], c % 4 = 3 \u2192 2 \u2223 c.totient \u2227 (\u2200 (a : (ZMod c)\u02e3), -a \u2260 a) \u2227 (\u2200 (S : ErdosStrausTypeII.HalfSystem c), S.carrier.card = c.totient / 2 \u2227 S.carrier\u1d9c.card = c.totient / 2) \u2227 Fintype.card (ErdosStrausTypeII.HalfSystem c) = 2 ^ (c.totient / 2)) \u2227 \u2200 (p c : \u2115) [inst : NeZero c], Nat.Prime p \u2192 p % 4 = 1 \u2192 c % 4 = 3 \u2192 c < p \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2227 (\u2200 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, \u2203 u \u2208 ErdosStrausTypeII.primeFactorResidues p c, (\u2191u : ZMod c) = (\u2191q : ZMod c)) \u2227 (\u00acErdosStrausTypeII.TypeIIWorks p c \u2192 (\u2200 a \u2208 ErdosStrausTypeII.primeFactorResidues p c, -a \u2209 ErdosStrausTypeII.primeFactorResidues p c) \u2227 \u2203 (S : ErdosStrausTypeII.HalfSystem c), ErdosStrausTypeII.primeFactorResidues p c \u2286 S.carrier)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 ZMod c"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.paper_prop4_eh_lower",
+      "statement": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 (\u2203 (c\u2080 : \u211d), 0 < c\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * \u2191N * Real.log \u2191N ^ (-2) \u2264 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N)) \u2227 \u2203 (c\u2080 : \u211d) (C\u2080 : \u211d), 0 < c\u2080 \u2227 0 < C\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * \u2191N * Real.log \u2191N ^ (-2) \u2264 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2227 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) \u2264 C\u2080 * \u2191N * Real.log \u2191N ^ (-2)",
+      "statement_sha256": "894e4c9a3e18199b09c9cb2120983842bc89455175f4267151f8d71d0f6934a0",
+      "statement_typed": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 (\u2203 (c\u2080 : \u211d), 0 < c\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2) \u2264 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d)) \u2227 \u2203 (c\u2080 : \u211d) (C\u2080 : \u211d), 0 < c\u2080 \u2227 0 < C\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2) \u2264 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2227 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d) \u2264 C\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.paper_setup_and_examples",
+      "statement": "(\u2200 (p c : \u2115), Nat.Prime p \u2192 5 \u2264 p \u2192 0 < c \u2192 c \u2264 2 * p \u2192 4 \u2223 p + c \u2192 (ErdosStrausTypeII.ShiftWorks p c \u2194 ErdosStrausTypeII.TypeIIWorks p c \u2228 ErdosStrausTypeII.TypeIWorks p c)) \u2227 (\u2200 (p : \u2115), Nat.Prime p \u2192 (7 < ErdosStrausTypeII.leastShift p \u2194 (p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121) \u2227 (\u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 3 \u2192 q % 3 = 1) \u2227 \u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 7 \u2192 q % 7 = 1 \u2228 q % 7 = 2 \u2228 q % 7 = 4)) \u2227 (\u2200 (N : \u2115), ErdosStrausTypeII.typeIIFailCount {3, 7} N = ErdosStrausTypeII.leastShiftGtCount 7 N) \u2227 (2 ^ (Nat.totient 3 / 2) = 2 \u2227 2 ^ (Nat.totient 7 / 2) = 8 \u2227 2 ^ (Nat.totient 11 / 2) = 32 \u2227 2 ^ (Nat.totient 15 / 2) = 16 \u2227 2 ^ (Nat.totient 19 / 2) = 512 \u2227 2 ^ (Nat.totient 23 / 2) = 2048 \u2227 \u220f c \u2208 {3, 7, 11}, 2 ^ (c.totient / 2) = 512) \u2227 (Nat.Prime 3361 \u2227 ErdosStrausTypeII.shiftDenom 3361 3 = 841 \u2227 4 / 3361 = 1 / 841 + 1 / 974690 + 1 / 28266010 \u2227 ErdosStrausTypeII.TypeIIWorks 3361 3 \u2227 ErdosStrausTypeII.leastShift 3361 = 3) \u2227 (Nat.Prime 73 \u2227 ErdosStrausTypeII.shiftDenom 73 3 = 19 \u2227 ErdosStrausTypeII.shiftDenom 73 7 = 20 \u2227 4 / 73 = 1 / 20 + 1 / 292 + 1 / 730 \u2227 \u00acErdosStrausTypeII.TypeIIWorks 73 3 \u2227 ErdosStrausTypeII.TypeIIWorks 73 7 \u2227 ErdosStrausTypeII.leastShift 73 = 7) \u2227 (Nat.Prime 1129 \u2227 ErdosStrausTypeII.shiftDenom 1129 3 = 283 \u2227 ErdosStrausTypeII.shiftDenom 1129 7 = 284 \u2227 ErdosStrausTypeII.shiftDenom 1129 11 = 285 \u2227 4 / 1129 = 1 / 285 + 1 / 33870 + 1 / 214510 \u2227 7 < ErdosStrausTypeII.leastShift 1129 \u2227 ErdosStrausTypeII.TypeIIWorks 1129 11 \u2227 ErdosStrausTypeII.leastShift 1129 = 11) \u2227 (Nat.Prime 17 \u2227 ErdosStrausTypeII.shiftDenom 17 7 = 6 \u2227 4 / 17 = 1 / 6 + 1 / 17 + 1 / 102 \u2227 ErdosStrausTypeII.TypeIIWorks 17 7 \u2227 \u2200 (q\u2081 q\u2082 : \u2115), Nat.Prime q\u2081 \u2192 Nat.Prime q\u2082 \u2192 q\u2081 \u2223 ErdosStrausTypeII.shiftDenom 17 7 \u2192 q\u2082 \u2223 ErdosStrausTypeII.shiftDenom 17 7 \u2192 \u00ac7 \u2223 q\u2081 + q\u2082) \u2227 (\u2200 (p : \u2115), Nat.Prime p \u2192 p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121 \u2192 Even (ErdosStrausTypeII.badCountM3 (ErdosStrausTypeII.shiftDenom p 3)) \u2227 Even (ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7))) \u2227 \u2200 (p : \u2115), Nat.Prime p \u2192 p % 24 = 1 \u2192 p % 7 = 3 \u2228 p % 7 = 5 \u2228 p % 7 = 6 \u2192 Odd (ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7))",
+      "statement_sha256": "bc815984f1f6fbe3b0ebe1c21afc014f1cf7cf4eb5a6e6d25a9f5553226affe6"
+    },
+    {
+      "name": "ErdosStrausTypeII.paper_thm2_main",
+      "statement": "\u2200 (C : Finset \u2115), C.Nonempty \u2192 (\u2200 c \u2208 C, c % 4 = 3) \u2192 \u2203 (K : \u211d), 0 < K \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.typeIIFailCount C N) \u2264 K * \u2191N * Real.log \u2191N ^ (-(1 + \u2191C.card / 2))",
+      "statement_sha256": "1b0c2c3e17b2dfa4acc248fc7653f0939491f23191a7d9ebcbc41c2f7e87afe3",
+      "statement_typed": "\u2200 (C : Finset \u2115), C.Nonempty \u2192 (\u2200 c \u2208 C, c % 4 = 3) \u2192 \u2203 (K : \u211d), 0 < K \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.typeIIFailCount C N) : \u211d) \u2264 K * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(1 + (\u2191C.card : \u211d) / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.proposition_eh_lower_bound_k7",
+      "statement": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2080 : \u211d), 0 < c\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * \u2191N * Real.log \u2191N ^ (-2) \u2264 \u2191(ErdosStrausTypeII.leastShiftGtCount 7 N)",
+      "statement_sha256": "0ad3f42a7d19b579c305e9f9a5f08a6036469e84191edeb6293d8a217b9f21e6",
+      "statement_typed": "ErdosStrausTypeII.LinearSieveUnderEHHyp \u2192 ErdosStrausTypeII.SelbergDim52Hyp \u2192 \u2203 (c\u2080 : \u211d), 0 < c\u2080 \u2227 \u2203 (N\u2080 : \u2115), \u2200 (N : \u2115), N\u2080 \u2264 N \u2192 c\u2080 * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-2) \u2264 (\u2191(ErdosStrausTypeII.leastShiftGtCount 7 N) : \u211d)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.shift3_fail_iff",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 4 = 1 \u2192 (\u00acErdosStrausTypeII.TypeIIWorks p 3 \u2194 p % 24 = 1 \u2227 \u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 3 \u2192 q % 3 = 1) \u2227 (\u00acErdosStrausTypeII.TypeIIWorks p 3 \u2194 \u00acErdosStrausTypeII.ShiftWorks p 3) \u2227 (\u00acErdosStrausTypeII.ShiftWorks p 3 \u2194 3 < ErdosStrausTypeII.leastShift p)",
+      "statement_sha256": "c95f537e147124f546a31f297ebb4d5f2bd6ecc0a19911caaf18eb643bdc66a0"
+    },
+    {
+      "name": "ErdosStrausTypeII.shift7_fail_iff_of_mod24",
+      "statement": "\u2200 {p : \u2115}, Nat.Prime p \u2192 p % 24 = 1 \u2192 (\u00acErdosStrausTypeII.TypeIIWorks p 7 \u2194 \u2200 (q : \u2115), Nat.Prime q \u2192 q \u2223 ErdosStrausTypeII.shiftDenom p 7 \u2192 q % 7 = 1 \u2228 q % 7 = 2 \u2228 q % 7 = 4) \u2227 (\u00acErdosStrausTypeII.TypeIIWorks p 7 \u2194 \u00acErdosStrausTypeII.ShiftWorks p 7)",
+      "statement_sha256": "96a5a842acf507fb160e600e484a1ca7acf0991d301c730fecb983d175355def"
+    },
+    {
+      "name": "ErdosStrausTypeII.shiftWorks_iff_typeII_or_typeI",
+      "statement": "\u2200 {p c : \u2115}, Nat.Prime p \u2192 5 \u2264 p \u2192 0 < c \u2192 c \u2264 2 * p \u2192 4 \u2223 p + c \u2192 (ErdosStrausTypeII.ShiftWorks p c \u2194 ErdosStrausTypeII.TypeIIWorks p c \u2228 ErdosStrausTypeII.TypeIWorks p c)",
+      "statement_sha256": "ae78a6bbd3a2839a439563a7826ca60ef8905f5ebd23519f16bf93e955cfed64"
+    },
+    {
+      "name": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "statement": "\u2200 {p x y z : \u2115}, 0 < p \u2192 0 < x \u2192 x \u2264 y \u2192 y \u2264 z \u2192 4 / \u2191p = 1 / \u2191x + 1 / \u2191y + 1 / \u2191z \u2192 p < 4 * x \u2227 4 * x \u2264 3 * p \u2227 ErdosStrausTypeII.ShiftWorks p (4 * x - p)",
+      "statement_sha256": "eae88919e29a9cf903d6a87bf08b2a49c3036170d3a2d4a6bcb4d76205655a98",
+      "statement_typed": "\u2200 {p x y z : \u2115}, 0 < p \u2192 0 < x \u2192 x \u2264 y \u2192 y \u2264 z \u2192 4 / (\u2191p : \u211a) = 1 / (\u2191x : \u211a) + 1 / (\u2191y : \u211a) + 1 / (\u2191z : \u211a) \u2192 p < 4 * x \u2227 4 * x \u2264 3 * p \u2227 ErdosStrausTypeII.ShiftWorks p (4 * x - p)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211a"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.survivors_card_le_k7_add_twoBad",
+      "statement": "\u2200 {N : \u2115}, 3 \u2264 N \u2192 \u2200 {z : \u211d}, 1 < z \u2192 \u2191N < z ^ 3 \u2192 (ErdosStrausTypeII.ehSurvivors N z).card \u2264 ErdosStrausTypeII.leastShiftGtCount 7 N + (ErdosStrausTypeII.ehTwoBadM3 N z).card + (ErdosStrausTypeII.ehTwoBadM7 N z).card",
+      "statement_sha256": "9d5f993a1867ca85e72881ecf5b2496c30c35d0de2996b2e70ee2f7dd6f5fe34",
+      "statement_typed": "\u2200 {N : \u2115}, 3 \u2264 N \u2192 \u2200 {z : \u211d}, 1 < z \u2192 (\u2191N : \u211d) < z ^ 3 \u2192 (ErdosStrausTypeII.ehSurvivors N z).card \u2264 ErdosStrausTypeII.leastShiftGtCount 7 N + (ErdosStrausTypeII.ehTwoBadM3 N z).card + (ErdosStrausTypeII.ehTwoBadM7 N z).card",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "statement": "\u2200 {C : Finset \u2115}, C.Nonempty \u2192 (\u2200 c \u2208 C, c % 4 = 3) \u2192 \u2203 (K : \u211d), 0 < K \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 \u2191(ErdosStrausTypeII.typeIIFailCount C N) \u2264 K * \u2191N * Real.log \u2191N ^ (-(1 + \u2191C.card / 2))",
+      "statement_sha256": "b75ea1f1bdb432850268089825e77d47aad11b342951d5ba85433edf3d8fabef",
+      "statement_typed": "\u2200 {C : Finset \u2115}, C.Nonempty \u2192 (\u2200 c \u2208 C, c % 4 = 3) \u2192 \u2203 (K : \u211d), 0 < K \u2227 \u2200 (N : \u2115), 3 \u2264 N \u2192 (\u2191(ErdosStrausTypeII.typeIIFailCount C N) : \u211d) \u2264 K * (\u2191N : \u211d) * Real.log (\u2191N : \u211d) ^ (-(1 + (\u2191C.card : \u211d) / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.two_unit_fraction_iff_coprime",
+      "statement": "\u2200 {a b : \u2115}, 0 < a \u2192 0 < b \u2192 ((\u2203 (y : \u2115) (z : \u2115), 0 < y \u2227 0 < z \u2227 \u2191a / \u2191b = 1 / \u2191y + 1 / \u2191z) \u2194 \u2203 (u : \u2115) (v : \u2115), 0 < u \u2227 0 < v \u2227 u.Coprime v \u2227 u * v \u2223 b \u2227 a \u2223 b / (u * v) * (u + v))",
+      "statement_sha256": "a94df576785957274b84b4662ceb100cf5e99305816f11aadef98514654e101e",
+      "statement_typed": "\u2200 {a b : \u2115}, 0 < a \u2192 0 < b \u2192 ((\u2203 (y : \u2115) (z : \u2115), 0 < y \u2227 0 < z \u2227 (\u2191a : \u211a) / (\u2191b : \u211a) = 1 / (\u2191y : \u211a) + 1 / (\u2191z : \u211a)) \u2194 \u2203 (u : \u2115) (v : \u2115), 0 < u \u2227 0 < v \u2227 u.Coprime v \u2227 u * v \u2223 b \u2227 a \u2223 b / (u * v) * (u + v))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211a"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.typeIIFailCount_3_7_eq_leastShiftGtCount_7",
+      "statement": "\u2200 (N : \u2115), ErdosStrausTypeII.typeIIFailCount {3, 7} N = ErdosStrausTypeII.leastShiftGtCount 7 N",
+      "statement_sha256": "fadac995263ebf838fb9aac7e1e9d0395dec49a2089bf32c07bd3cab82b20b71"
+    },
+    {
+      "name": "ErdosStrausTypeII.typeIIWorks_gives_solution",
+      "statement": "\u2200 {p c : \u2115}, 0 < p \u2192 ErdosStrausTypeII.TypeIIWorks p c \u2192 ErdosStrausTypeII.ShiftWorks p c \u2227 \u2203 (y : \u2115) (z : \u2115), 0 < y \u2227 0 < z \u2227 p \u2223 y \u2227 p \u2223 z \u2227 4 / \u2191p = 1 / \u2191(ErdosStrausTypeII.shiftDenom p c) + 1 / \u2191y + 1 / \u2191z",
+      "statement_sha256": "5e6e15e8c1ea390874cfa885b9ba5303a11252918ef470df112757d75673b377",
+      "statement_typed": "\u2200 {p c : \u2115}, 0 < p \u2192 ErdosStrausTypeII.TypeIIWorks p c \u2192 ErdosStrausTypeII.ShiftWorks p c \u2227 \u2203 (y : \u2115) (z : \u2115), 0 < y \u2227 0 < z \u2227 p \u2223 y \u2227 p \u2223 z \u2227 4 / (\u2191p : \u211a) = 1 / (\u2191(ErdosStrausTypeII.shiftDenom p c) : \u211a) + 1 / (\u2191y : \u211a) + 1 / (\u2191z : \u211a)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211a"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.typeIIWorks_iff_signed_prime_powers",
+      "statement": "\u2200 {p c : \u2115} [NeZero c], 0 < c \u2192 4 \u2223 p + c \u2192 0 < p \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2192 (ErdosStrausTypeII.TypeIIWorks p c \u2194 \u2203 (e : \u2115 \u2192 \u2124), (\u2200 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, |e q| \u2264 \u2191((ErdosStrausTypeII.shiftDenom p c).factorization q)) \u2227 (\u220f q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, if h : q.Coprime c then ZMod.unitOfCoprime q h ^ e q else 1) = -1)",
+      "statement_sha256": "9001809bb47f8689b679d9df43a7fdd33ded414a7a27febf3490dfb8e06cec33",
+      "statement_typed": "\u2200 {p c : \u2115} [NeZero c], 0 < c \u2192 4 \u2223 p + c \u2192 0 < p \u2192 (ErdosStrausTypeII.shiftDenom p c).Coprime c \u2192 (ErdosStrausTypeII.TypeIIWorks p c \u2194 \u2203 (e : \u2115 \u2192 \u2124), (\u2200 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, |e q| \u2264 (\u2191(((ErdosStrausTypeII.shiftDenom p c).factorization : \u2115 \u2192 \u2115) q) : \u2124)) \u2227 (\u220f q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, if h : q.Coprime c then ZMod.unitOfCoprime q h ^ e q else 1) = -1)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u2124"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.worked_example_1129",
+      "statement": "Nat.Prime 1129 \u2227 ErdosStrausTypeII.shiftDenom 1129 3 = 283 \u2227 ErdosStrausTypeII.shiftDenom 1129 7 = 284 \u2227 ErdosStrausTypeII.shiftDenom 1129 11 = 285 \u2227 4 / 1129 = 1 / 285 + 1 / 33870 + 1 / 214510 \u2227 7 < ErdosStrausTypeII.leastShift 1129 \u2227 ErdosStrausTypeII.TypeIIWorks 1129 11 \u2227 ErdosStrausTypeII.leastShift 1129 = 11",
+      "statement_sha256": "9217fe3e16a98fa0e19e0cecf7647b7953d820c191404b8245e11591671330c0"
+    },
+    {
+      "name": "ErdosStrausTypeII.worked_example_3361",
+      "statement": "Nat.Prime 3361 \u2227 ErdosStrausTypeII.shiftDenom 3361 3 = 841 \u2227 4 / 3361 = 1 / 841 + 1 / 974690 + 1 / 28266010 \u2227 ErdosStrausTypeII.TypeIIWorks 3361 3 \u2227 ErdosStrausTypeII.leastShift 3361 = 3",
+      "statement_sha256": "7eb53d585db25b2cfa69d30f78561507678568ff5ddbf8be68ed745ef8642373"
+    },
+    {
+      "name": "ErdosStrausTypeII.worked_example_73",
+      "statement": "Nat.Prime 73 \u2227 ErdosStrausTypeII.shiftDenom 73 3 = 19 \u2227 ErdosStrausTypeII.shiftDenom 73 7 = 20 \u2227 4 / 73 = 1 / 20 + 1 / 292 + 1 / 730 \u2227 \u00acErdosStrausTypeII.TypeIIWorks 73 3 \u2227 ErdosStrausTypeII.TypeIIWorks 73 7 \u2227 ErdosStrausTypeII.leastShift 73 = 7",
+      "statement_sha256": "a39113ac04bdd769671a3561a3c12e20092e1e40d92ed593c8158de9921f226a"
+    }
+  ],
+  "definitions": [
+    {
+      "name": "ErdosStrausTypeII.HalfSystem",
+      "kind": "structure",
+      "type": "\u2115 \u2192 Type",
+      "constructors": [
+        {
+          "name": "ErdosStrausTypeII.HalfSystem.mk",
+          "type": "{c : \u2115} \u2192\n  (carrier : Finset (ZMod c)\u02e3) \u2192 (\u2200 (a : (ZMod c)\u02e3), a \u2208 carrier \u2194 -a \u2209 carrier) \u2192 ErdosStrausTypeII.HalfSystem c",
+          "arguments": [
+            {
+              "name": "carrier",
+              "binder": "explicit",
+              "type": "Finset (ZMod c)\u02e3"
+            },
+            {
+              "name": "mem_iff_neg_notMem",
+              "binder": "explicit",
+              "type": "\u2200 (a : (ZMod c)\u02e3), a \u2208 carrier \u2194 -a \u2209 carrier"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "carrier",
+          "projection": "ErdosStrausTypeII.HalfSystem.carrier",
+          "binder": "explicit",
+          "type": "Finset (ZMod c)\u02e3"
+        },
+        {
+          "name": "mem_iff_neg_notMem",
+          "projection": "ErdosStrausTypeII.HalfSystem.mem_iff_neg_notMem",
+          "binder": "explicit",
+          "type": "\u2200 (a : (ZMod c)\u02e3), a \u2208 carrier \u2194 -a \u2209 carrier"
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.HalfSystemTuple",
+      "kind": "def",
+      "type": "Finset \u2115 \u2192 Type",
+      "value": "fun (C : Finset \u2115) => (c : \u21a5C) \u2192 ErdosStrausTypeII.HalfSystem \u2191c",
+      "value_typed": "fun (C : Finset \u2115) => (c : \u21a5C) \u2192 ErdosStrausTypeII.HalfSystem (\u2191c : \u2115)"
+    },
+    {
+      "name": "ErdosStrausTypeII.IsBadForM3",
+      "kind": "def",
+      "type": "\u2115 \u2192 Prop",
+      "value": "fun (q : \u2115) => Nat.Prime q \u2227 q % 3 = 2"
+    },
+    {
+      "name": "ErdosStrausTypeII.IsBadForM7",
+      "kind": "def",
+      "type": "\u2115 \u2192 Prop",
+      "value": "fun (q : \u2115) => Nat.Prime q \u2227 (q % 7 = 3 \u2228 q % 7 = 5 \u2228 q % 7 = 6)"
+    },
+    {
+      "name": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "kind": "def",
+      "type": "Prop",
+      "value": "\u2200 (\u03b4 : \u211d),\n  0 < \u03b4 \u2192\n    \u03b4 < 1 / 10 \u2192\n      \u2203 (N\u2080 : \u2115),\n        \u2200 (N : \u2115),\n          N\u2080 \u2264 N \u2192\n            have z := \u2191N ^ (1 / 2 - \u03b4);\n            have s := (1 - \u03b4) / (1 / 2 - \u03b4);\n            1 / 32 * (\u2191N / Real.log \u2191N) * ErdosStrausTypeII.ehSieveProduct z * ErdosStrausTypeII.linearSieveF s \u2264\n              \u2191(ErdosStrausTypeII.ehSurvivors N z).card",
+      "value_typed": "\u2200 (\u03b4 : \u211d),\n  0 < \u03b4 \u2192\n    \u03b4 < 1 / 10 \u2192\n      \u2203 (N\u2080 : \u2115),\n        \u2200 (N : \u2115),\n          N\u2080 \u2264 N \u2192\n            have z := (\u2191N : \u211d) ^ (1 / 2 - \u03b4);\n            have s := (1 - \u03b4) / (1 / 2 - \u03b4);\n            1 / 32 * ((\u2191N : \u211d) / Real.log (\u2191N : \u211d)) * ErdosStrausTypeII.ehSieveProduct z *\n                ErdosStrausTypeII.linearSieveF s \u2264\n              (\u2191(ErdosStrausTypeII.ehSurvivors N z).card : \u211d)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ],
+      "equations": [
+        {
+          "name": "ErdosStrausTypeII.LinearSieveUnderEHHyp.eq_1",
+          "statement": "ErdosStrausTypeII.LinearSieveUnderEHHyp =\n  \u2200 (\u03b4 : \u211d),\n    0 < \u03b4 \u2192\n      \u03b4 < 1 / 10 \u2192\n        \u2203 (N\u2080 : \u2115),\n          \u2200 (N : \u2115),\n            N\u2080 \u2264 N \u2192\n              have z := (\u2191N : \u211d) ^ (1 / 2 - \u03b4);\n              have s := (1 - \u03b4) / (1 / 2 - \u03b4);\n              1 / 32 * ((\u2191N : \u211d) / Real.log (\u2191N : \u211d)) * ErdosStrausTypeII.ehSieveProduct z * ErdosStrausTypeII.linearSieveF s \u2264 (\u2191(ErdosStrausTypeII.ehSurvivors N z).card : \u211d)",
+          "cast_targets": [
+            "Nat.cast : \u2115 \u2192 \u211d"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
+      "kind": "def",
+      "type": "Prop",
+      "value": "\u00ac(ErdosStrausTypeII.LinearSieveUnderEHHyp \u2227 ErdosStrausTypeII.SelbergDim52Hyp)"
+    },
+    {
+      "name": "ErdosStrausTypeII.NoLinearSieveUnderEH",
+      "kind": "def",
+      "type": "Prop",
+      "value": "\u00acErdosStrausTypeII.LinearSieveUnderEHHyp"
+    },
+    {
+      "name": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "kind": "def",
+      "type": "Prop",
+      "value": "\u2203 (C_Sel : \u211d),\n  0 < C_Sel \u2227\n    \u2200 (N : \u2115) (\u03b4 : \u211d),\n      16 \u2264 N \u2192\n        0 < \u03b4 \u2192\n          \u03b4 < 1 / 10 \u2192\n            \u2200 (r q\u2081 : \u2115),\n              1 \u2264 r \u2192\n                \u2191r \u2264 \u2191N ^ (2 * \u03b4) \u2192\n                  \u2191N ^ (1 / 2 - \u03b4) \u2264 \u2191q\u2081 \u2192\n                    \u2191q\u2081 \u2264 \u221a\u2191N \u2192\n                      \u2191(ErdosStrausTypeII.ehInnerM3 N r q\u2081 (\u2191N ^ (1 / 10))).card \u2264\n                          C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) * ((\u2191N + 3) / (4 * \u2191r * \u2191q\u2081)) /\n                            Real.log \u2191N ^ (5 / 2) \u2227\n                        \u2191(ErdosStrausTypeII.ehInnerM7 N r q\u2081 (\u2191N ^ (1 / 10))).card \u2264\n                          C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) * ((\u2191N + 7) / (4 * \u2191r * \u2191q\u2081)) /\n                            Real.log \u2191N ^ (5 / 2)",
+      "value_typed": "\u2203 (C_Sel : \u211d),\n  0 < C_Sel \u2227\n    \u2200 (N : \u2115) (\u03b4 : \u211d),\n      16 \u2264 N \u2192\n        0 < \u03b4 \u2192\n          \u03b4 < 1 / 10 \u2192\n            \u2200 (r q\u2081 : \u2115),\n              1 \u2264 r \u2192\n                (\u2191r : \u211d) \u2264 (\u2191N : \u211d) ^ (2 * \u03b4) \u2192\n                  (\u2191N : \u211d) ^ (1 / 2 - \u03b4) \u2264 (\u2191q\u2081 : \u211d) \u2192\n                    (\u2191q\u2081 : \u211d) \u2264 \u221a(\u2191N : \u211d) \u2192\n                      (\u2191(ErdosStrausTypeII.ehInnerM3 N r q\u2081 ((\u2191N : \u211d) ^ (1 / 10))).card : \u211d) \u2264\n                          C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) *\n                              (((\u2191N : \u211d) + 3) / (4 * (\u2191r : \u211d) * (\u2191q\u2081 : \u211d))) /\n                            Real.log (\u2191N : \u211d) ^ (5 / 2) \u2227\n                        (\u2191(ErdosStrausTypeII.ehInnerM7 N r q\u2081 ((\u2191N : \u211d) ^ (1 / 10))).card : \u211d) \u2264\n                          C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) *\n                              (((\u2191N : \u211d) + 7) / (4 * (\u2191r : \u211d) * (\u2191q\u2081 : \u211d))) /\n                            Real.log (\u2191N : \u211d) ^ (5 / 2)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ],
+      "equations": [
+        {
+          "name": "ErdosStrausTypeII.SelbergDim52Hyp.eq_1",
+          "statement": "ErdosStrausTypeII.SelbergDim52Hyp = \u2203 (C_Sel : \u211d), 0 < C_Sel \u2227 \u2200 (N : \u2115) (\u03b4 : \u211d), 16 \u2264 N \u2192 0 < \u03b4 \u2192 \u03b4 < 1 / 10 \u2192 \u2200 (r q\u2081 : \u2115), 1 \u2264 r \u2192 (\u2191r : \u211d) \u2264 (\u2191N : \u211d) ^ (2 * \u03b4) \u2192 (\u2191N : \u211d) ^ (1 / 2 - \u03b4) \u2264 (\u2191q\u2081 : \u211d) \u2192 (\u2191q\u2081 : \u211d) \u2264 \u221a(\u2191N : \u211d) \u2192 (\u2191(ErdosStrausTypeII.ehInnerM3 N r q\u2081 ((\u2191N : \u211d) ^ (1 / 10))).card : \u211d) \u2264 C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) * (((\u2191N : \u211d) + 3) / (4 * (\u2191r : \u211d) * (\u2191q\u2081 : \u211d))) / Real.log (\u2191N : \u211d) ^ (5 / 2) \u2227 (\u2191(ErdosStrausTypeII.ehInnerM7 N r q\u2081 ((\u2191N : \u211d) ^ (1 / 10))).card : \u211d) \u2264 C_Sel * ErdosStrausTypeII.singularSeries (r * q\u2081) * (((\u2191N : \u211d) + 7) / (4 * (\u2191r : \u211d) * (\u2191q\u2081 : \u211d))) / Real.log (\u2191N : \u211d) ^ (5 / 2)",
+          "cast_targets": [
+            "Nat.cast : \u2115 \u2192 \u211d"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ShiftWorks",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 Prop",
+      "value": "fun (p c : \u2115) =>\n  0 < c \u2227\n    4 \u2223 p + c \u2227 \u2203 (y : \u2115) (z : \u2115), 0 < y \u2227 0 < z \u2227 4 / \u2191p = 1 / \u2191(ErdosStrausTypeII.shiftDenom p c) + 1 / \u2191y + 1 / \u2191z",
+      "value_typed": "fun (p c : \u2115) =>\n  0 < c \u2227\n    4 \u2223 p + c \u2227\n      \u2203 (y : \u2115) (z : \u2115),\n        0 < y \u2227 0 < z \u2227 4 / (\u2191p : \u211a) = 1 / (\u2191(ErdosStrausTypeII.shiftDenom p c) : \u211a) + 1 / (\u2191y : \u211a) + 1 / (\u2191z : \u211a)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211a"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.TypeIIWorks",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 Prop",
+      "value": "fun (p c : \u2115) =>\n  0 < c \u2227\n    4 \u2223 p + c \u2227\n      \u2203 (d\u2081 : \u2115) (d\u2082 : \u2115), 0 < d\u2081 \u2227 0 < d\u2082 \u2227 d\u2081.Coprime d\u2082 \u2227 d\u2081 * d\u2082 \u2223 ErdosStrausTypeII.shiftDenom p c \u2227 c \u2223 d\u2081 + d\u2082"
+    },
+    {
+      "name": "ErdosStrausTypeII.TypeIWorks",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 Prop",
+      "value": "fun (p c : \u2115) =>\n  0 < c \u2227\n    4 \u2223 p + c \u2227\n      \u2203 (d\u2081 : \u2115) (d\u2082 : \u2115),\n        0 < d\u2081 \u2227 0 < d\u2082 \u2227 d\u2081.Coprime d\u2082 \u2227 d\u2081 * d\u2082 \u2223 ErdosStrausTypeII.shiftDenom p c \u2227 c \u2223 p * d\u2081 + d\u2082"
+    },
+    {
+      "name": "ErdosStrausTypeII.badCountM3",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115",
+      "value": "fun (n : \u2115) => \u2211 q \u2208 n.primeFactors with q % 3 = 2, n.factorization q",
+      "value_typed": "fun (n : \u2115) => \u2211 q \u2208 n.primeFactors with q % 3 = 2, (n.factorization : \u2115 \u2192 \u2115) q"
+    },
+    {
+      "name": "ErdosStrausTypeII.badCountM7",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115",
+      "value": "fun (n : \u2115) => \u2211 q \u2208 n.primeFactors with q % 7 = 3 \u2228 q % 7 = 5 \u2228 q % 7 = 6, n.factorization q",
+      "value_typed": "fun (n : \u2115) => \u2211 q \u2208 n.primeFactors with q % 7 = 3 \u2228 q % 7 = 5 \u2228 q % 7 = 6, (n.factorization : \u2115 \u2192 \u2115) q"
+    },
+    {
+      "name": "ErdosStrausTypeII.eChar",
+      "kind": "def",
+      "type": "\u211d \u2192 \u2102",
+      "value": "fun (x : \u211d) => Complex.exp (2 * \u2191Real.pi * Complex.I * \u2191x)",
+      "value_typed": "fun (x : \u211d) => Complex.exp (2 * (\u2191Real.pi : \u2102) * Complex.I * (\u2191x : \u2102))",
+      "equations": [
+        {
+          "name": "ErdosStrausTypeII.eChar.eq_1",
+          "statement": "\u2200 (x : \u211d), ErdosStrausTypeII.eChar x = Complex.exp (2 * (\u2191Real.pi : \u2102) * Complex.I * (\u2191x : \u2102))"
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehInnerM3",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u211d \u2192 Finset \u2115",
+      "value": "fun (N r q\u2081 : \u2115) (z\u2080 : \u211d) =>\n  {q\u2082 \u2208 Finset.Icc 1 ((N + 3) / (4 * r * q\u2081)) |\n    Nat.Prime q\u2082 \u2227\n      Nat.Prime (4 * r * q\u2081 * q\u2082 - 3) \u2227 \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM7 q \u2192 \u2191q < z\u2080 \u2192 \u00acq \u2223 r * q\u2081 * q\u2082 + 1}",
+      "value_typed": "fun (N r q\u2081 : \u2115) (z\u2080 : \u211d) =>\n  {q\u2082 \u2208 Finset.Icc 1 ((N + 3) / (4 * r * q\u2081)) |\n    Nat.Prime q\u2082 \u2227\n      Nat.Prime (4 * r * q\u2081 * q\u2082 - 3) \u2227\n        \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM7 q \u2192 (\u2191q : \u211d) < z\u2080 \u2192 \u00acq \u2223 r * q\u2081 * q\u2082 + 1}",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehInnerM7",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115 \u2192 \u211d \u2192 Finset \u2115",
+      "value": "fun (N r q\u2081 : \u2115) (z\u2080 : \u211d) =>\n  {q\u2082 \u2208 Finset.Icc 1 ((N + 7) / (4 * r * q\u2081)) |\n    Nat.Prime q\u2082 \u2227\n      Nat.Prime (4 * r * q\u2081 * q\u2082 - 7) \u2227 \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM3 q \u2192 \u2191q < z\u2080 \u2192 \u00acq \u2223 r * q\u2081 * q\u2082 - 1}",
+      "value_typed": "fun (N r q\u2081 : \u2115) (z\u2080 : \u211d) =>\n  {q\u2082 \u2208 Finset.Icc 1 ((N + 7) / (4 * r * q\u2081)) |\n    Nat.Prime q\u2082 \u2227\n      Nat.Prime (4 * r * q\u2081 * q\u2082 - 7) \u2227\n        \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM3 q \u2192 (\u2191q : \u211d) < z\u2080 \u2192 \u00acq \u2223 r * q\u2081 * q\u2082 - 1}",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehRemovedCount",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115",
+      "value": "fun (\u2113 : \u2115) =>\n  if \u2113 = 2 \u2228 \u2113 = 3 \u2228 \u2113 = 7 then 0 else (if \u2113 % 3 = 2 then 1 else 0) + if \u2113 % 7 = 3 \u2228 \u2113 % 7 = 5 \u2228 \u2113 % 7 = 6 then 1 else 0"
+    },
+    {
+      "name": "ErdosStrausTypeII.ehSieveDensity",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u211d",
+      "value": "fun (\u2113 : \u2115) => \u2191(ErdosStrausTypeII.ehRemovedCount \u2113) / (\u2191\u2113 - 1)",
+      "value_typed": "fun (\u2113 : \u2115) => (\u2191(ErdosStrausTypeII.ehRemovedCount \u2113) : \u211d) / ((\u2191\u2113 : \u211d) - 1)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehSieveProduct",
+      "kind": "def",
+      "type": "\u211d \u2192 \u211d",
+      "value": "fun (z : \u211d) => \u220f \u2113 \u2208 Finset.Icc 1 \u230az\u230b\u208a with Nat.Prime \u2113, (1 - ErdosStrausTypeII.ehSieveDensity \u2113)"
+    },
+    {
+      "name": "ErdosStrausTypeII.ehSurvivors",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u211d \u2192 Finset \u2115",
+      "value": "fun (N : \u2115) (z : \u211d) =>\n  {p \u2208 Finset.Icc 1 N |\n    Nat.Prime p \u2227\n      (p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121) \u2227\n        (\u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM3 q \u2192 \u2191q < z \u2192 \u00acq \u2223 ErdosStrausTypeII.shiftDenom p 3) \u2227\n          \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM7 q \u2192 \u2191q < z \u2192 \u00acq \u2223 ErdosStrausTypeII.shiftDenom p 7}",
+      "value_typed": "fun (N : \u2115) (z : \u211d) =>\n  {p \u2208 Finset.Icc 1 N |\n    Nat.Prime p \u2227\n      (p % 168 = 1 \u2228 p % 168 = 25 \u2228 p % 168 = 121) \u2227\n        (\u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM3 q \u2192 (\u2191q : \u211d) < z \u2192 \u00acq \u2223 ErdosStrausTypeII.shiftDenom p 3) \u2227\n          \u2200 (q : \u2115), ErdosStrausTypeII.IsBadForM7 q \u2192 (\u2191q : \u211d) < z \u2192 \u00acq \u2223 ErdosStrausTypeII.shiftDenom p 7}",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.ehTwoBadM3",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u211d \u2192 Finset \u2115",
+      "value": "fun (N : \u2115) (z : \u211d) =>\n  {p \u2208 ErdosStrausTypeII.ehSurvivors N z | ErdosStrausTypeII.badCountM3 (ErdosStrausTypeII.shiftDenom p 3) = 2}"
+    },
+    {
+      "name": "ErdosStrausTypeII.ehTwoBadM7",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u211d \u2192 Finset \u2115",
+      "value": "fun (N : \u2115) (z : \u211d) =>\n  {p \u2208 ErdosStrausTypeII.ehSurvivors N z | ErdosStrausTypeII.badCountM7 (ErdosStrausTypeII.shiftDenom p 7) = 2}"
+    },
+    {
+      "name": "ErdosStrausTypeII.expPoly",
+      "kind": "def",
+      "type": "(\u2115 \u2192 \u2102) \u2192 \u2115 \u2192 \u211d \u2192 \u2102",
+      "value": "fun (a : \u2115 \u2192 \u2102) (N : \u2115) (t : \u211d) => \u2211 n \u2208 Finset.Icc 1 N, a n * ErdosStrausTypeII.eChar (\u2191n * t)",
+      "value_typed": "fun (a : \u2115 \u2192 \u2102) (N : \u2115) (t : \u211d) => \u2211 n \u2208 Finset.Icc 1 N, a n * ErdosStrausTypeII.eChar ((\u2191n : \u211d) * t)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.instFintypeHalfSystem",
+      "kind": "instance",
+      "type": "(c : \u2115) \u2192 Fintype (ErdosStrausTypeII.HalfSystem c)",
+      "value": "fun (c : \u2115) =>\n  Fintype.ofEquiv { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S }\n    {\n      toFun := fun (s : { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S }) =>\n        { carrier := \u2191s, mem_iff_neg_notMem := \u22ef },\n      invFun := fun (s : ErdosStrausTypeII.HalfSystem c) => \u27e8s.carrier, \u22ef\u27e9, left_inv := \u22ef, right_inv := \u22ef }",
+      "value_typed": "fun (c : \u2115) =>\n  Fintype.ofEquiv { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S }\n    {\n      toFun := fun (s : { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S }) =>\n        { carrier := (\u2191s : Finset (ZMod c)\u02e3), mem_iff_neg_notMem := \u22ef },\n      invFun := fun (s : ErdosStrausTypeII.HalfSystem c) => \u27e8s.carrier, \u22ef\u27e9, left_inv := \u22ef, right_inv := \u22ef }",
+      "equations": [
+        {
+          "name": "ErdosStrausTypeII.instFintypeHalfSystem.eq_1",
+          "statement": "\u2200 (c : \u2115), ErdosStrausTypeII.instFintypeHalfSystem c = Fintype.ofEquiv { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S } { toFun := fun (s : { S : Finset (ZMod c)\u02e3 // \u2200 (a : (ZMod c)\u02e3), a \u2208 S \u2194 -a \u2209 S }) => { carrier := (\u2191s : Finset (ZMod c)\u02e3), mem_iff_neg_notMem := \u22ef }, invFun := fun (s : ErdosStrausTypeII.HalfSystem c) => \u27e8s.carrier, \u22ef\u27e9, left_inv := \u22ef, right_inv := \u22ef }"
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.largeSieveDenom",
+      "kind": "def",
+      "type": "\u2115 \u2192 (\u2115 \u2192 \u2115) \u2192 \u211d",
+      "value": "fun (Q : \u2115) (\u03c9 : \u2115 \u2192 \u2115) => \u2211 m \u2208 Finset.Icc 1 Q with Squarefree m, \u220f \u2113 \u2208 m.primeFactors, \u2191(\u03c9 \u2113) / (\u2191\u2113 - \u2191(\u03c9 \u2113))",
+      "value_typed": "fun (Q : \u2115) (\u03c9 : \u2115 \u2192 \u2115) =>\n  \u2211 m \u2208 Finset.Icc 1 Q with Squarefree m, \u220f \u2113 \u2208 m.primeFactors, (\u2191(\u03c9 \u2113) : \u211d) / ((\u2191\u2113 : \u211d) - (\u2191(\u03c9 \u2113) : \u211d))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShift",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115\u221e",
+      "value": "fun (p : \u2115) => \u2a05 (c : \u2115), \u2a05 (_ : ErdosStrausTypeII.ShiftWorks p c), \u2191c",
+      "value_typed": "fun (p : \u2115) => \u2a05 (c : \u2115), \u2a05 (_ : ErdosStrausTypeII.ShiftWorks p c), (\u2191c : \u2115\u221e)",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u2115\u221e"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.leastShiftGtCount",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "value": "fun (K N : \u2115) => {p \u2208 Finset.Icc 1 N | Nat.Prime p \u2227 \u2191K < ErdosStrausTypeII.leastShift p}.card",
+      "value_typed": "fun (K N : \u2115) => {p \u2208 Finset.Icc 1 N | Nat.Prime p \u2227 (\u2191K : \u2115\u221e) < ErdosStrausTypeII.leastShift p}.card",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u2115\u221e"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.linearSieveF",
+      "kind": "def",
+      "type": "\u211d \u2192 \u211d",
+      "value": "fun (s : \u211d) => 2 * Real.exp Real.eulerMascheroniConstant * Real.log (s - 1) / s"
+    },
+    {
+      "name": "ErdosStrausTypeII.primeFactorResidues",
+      "kind": "def",
+      "type": "\u2115 \u2192 (c : \u2115) \u2192 [NeZero c] \u2192 Finset (ZMod c)\u02e3",
+      "value": "fun (p c : \u2115) [NeZero c] => {u : (ZMod c)\u02e3 | \u2203 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, \u2191q = \u2191u}",
+      "value_typed": "fun (p c : \u2115) [NeZero c] =>\n  {u : (ZMod c)\u02e3 | \u2203 q \u2208 (ErdosStrausTypeII.shiftDenom p c).primeFactors, (\u2191q : ZMod c) = (\u2191u : ZMod c)}",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 ZMod c"
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.shiftDenom",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u2115 \u2192 \u2115",
+      "value": "fun (p c : \u2115) => (p + c) / 4"
+    },
+    {
+      "name": "ErdosStrausTypeII.shiftsUpTo",
+      "kind": "def",
+      "type": "\u2115 \u2192 Finset \u2115",
+      "value": "fun (K : \u2115) => {c \u2208 Finset.Icc 3 K | c % 4 = 3}"
+    },
+    {
+      "name": "ErdosStrausTypeII.singularSeries",
+      "kind": "def",
+      "type": "\u2115 \u2192 \u211d",
+      "value": "fun (n : \u2115) => \u220f \u2113 \u2208 n.primeFactors, (1 - 1 / \u2191\u2113) ^ (-(5 / 2))",
+      "value_typed": "fun (n : \u2115) => \u220f \u2113 \u2208 n.primeFactors, (1 - 1 / (\u2191\u2113 : \u211d)) ^ (-(5 / 2))",
+      "cast_targets": [
+        "Nat.cast : \u2115 \u2192 \u211d"
+      ],
+      "equations": [
+        {
+          "name": "ErdosStrausTypeII.singularSeries.eq_1",
+          "statement": "\u2200 (n : \u2115), ErdosStrausTypeII.singularSeries n = \u220f \u2113 \u2208 n.primeFactors, (1 - 1 / (\u2191\u2113 : \u211d)) ^ (-(5 / 2))",
+          "cast_targets": [
+            "Nat.cast : \u2115 \u2192 \u211d"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ErdosStrausTypeII.typeIIFailCount",
+      "kind": "def",
+      "type": "Finset \u2115 \u2192 \u2115 \u2192 \u2115",
+      "value": "fun (C : Finset \u2115) (N : \u2115) => (ErdosStrausTypeII.typeIIFailSet C N).card"
+    },
+    {
+      "name": "ErdosStrausTypeII.typeIIFailSet",
+      "kind": "def",
+      "type": "Finset \u2115 \u2192 \u2115 \u2192 Finset \u2115",
+      "value": "fun (C : Finset \u2115) (N : \u2115) =>\n  {p \u2208 Finset.Icc 1 N | Nat.Prime p \u2227 p % 4 = 1 \u2227 \u2200 c \u2208 C, \u00acErdosStrausTypeII.TypeIIWorks p c}"
+    }
+  ],
+  "footguns": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.IsBadForM3",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.IsBadForM7",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.LinearSieveUnderEHHyp",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.SelbergDim52Hyp",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ShiftWorks",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.analytic_large_sieve_gallagher",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.badCountM3",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.badCountM7",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystem",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystem",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystemTuple",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.card_halfSystemTuple",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.card_shiftsUpTo",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.converse_counterexample_17_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_11",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_11",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_19",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_19",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_23",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_k_gt_7",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.corollary_leastShift_tail_upper_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehInnerM3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehInnerM3",
+      "details": [
+        "HSub.hSub at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehInnerM7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.ehInnerM7",
+      "details": [
+        "HSub.hSub at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehRemovedCount",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehSieveDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehSurvivors",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "details": [
+        "Real.sqrt"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM3_card_le_double_sum",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "details": [
+        "Real.sqrt"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.ehTwoBadM7_card_le_double_sum",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.eh_local_sieve_geometry",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.eh_two_sided_k7",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCountM3_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCountM7_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_badCounts_of_mod_168",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.even_totient_of_odd_ge_three",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_badQ1_sum_bound",
+      "details": [
+        "Real.sqrt"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_ehSieveProduct_lower_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_ehSurvivors_lower_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r3_bound",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_euler_sum_r7_bound",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.exists_halfSystem_superset",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.exists_twoBad_upper_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.halfSystem_counts_table2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.largeSieveDenom",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.leastShift",
+      "details": [
+        "iInf"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_gt_seven_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_gt_seven_iff_badCount_zero",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.leastShift_of_mod_four_eq_three",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.lemma_involution",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.lemma_involution_halfSystem",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.linearSieveF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.linearSieveF",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.linearSieve_param_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_first_ap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_first_ap",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_first_primes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_first_primes",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_ap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_ap",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_interval_primes",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.mertens_second_primes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.mertens_second_primes",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.montgomery_arithmetic_large_sieve",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.neg_ne_self_units_of_odd",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.odd_badCountM7_of_nonresidue",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_cor3_leastShift_tail",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_lem1_involution",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_lem1_involution",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_prop4_eh_lower",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_setup_and_examples",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_setup_and_examples",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.paper_thm2_main",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.proposition_eh_lower_bound_k7",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shift3_fail_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shift7_fail_iff_of_mod24",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.shiftDenom",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ErdosStrausTypeII.shift_bounds_of_decomposition",
+      "details": [
+        "HSub.hSub at Nat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.shiftsUpTo",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.singularSeries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "details": [
+        "Real.log"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.two_unit_fraction_iff_coprime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "ErdosStrausTypeII.typeIIFailSet",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.typeIIWorks_gives_solution",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_1129",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_3361",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ErdosStrausTypeII.worked_example_73",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    }
+  ]
+}
