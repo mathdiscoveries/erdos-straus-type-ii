@@ -18,12 +18,13 @@ import Mathlib.Tactic
 /-!
 # Draft 2 Headline Result Bundles for `ErdosStrausTypeII`
 
-Pure-kernel, 100% additive 1-to-1 theorem bundles aligning Draft 2 Lemma 1, Theorem 2,
+Pure-kernel, 100% additive 1-to-1 theorem bundles aligning Lemma 1, Theorem 2,
 Corollary 3, Proposition 4, and the Section 2 setup/worked-example facts with the
-`ErdosStrausTypeII` library (`146` core theorems + `5` Draft 2 alignment bundles = `151`
-audited pure-kernel declarations, `0 sorry`, `0 native_decide`, standard 3 axioms only).
+`ErdosStrausTypeII` library (`147` core theorems and lemmas, including `HalfSystem.ext`,
+plus `5` alignment bundles = `152` explicitly listed axiom-audited pure-kernel declarations,
+`0 sorry`, `0 native_decide`, standard 3 axioms only).
 All six upstream library modules (`DefsAndBranches`, `InvolutionLemma`, `LargeSieve`,
-`MertensAP`, `RankinAndMain`, `ConditionalEHLower`) remain untouched byte-for-byte.
+`MertensAP`, `RankinAndMain`, `ConditionalEHLower`) supply the underlying proofs.
 -/
 
 @[expose] public section
@@ -117,11 +118,12 @@ theorem paper_prop4_eh_lower
   ⟨proposition_eh_lower_bound_k7 hLin hSel, eh_two_sided_k7 hLin hSel⟩
 
 /-- **Draft 2 Setup, Remarks 6–7, Table 2 Half-System Counts, Parity Laws, and Worked Examples
-(100% unconditional):** bundles the exact two-branch equivalence, exact shift-3 and shift-7
+(100% unconditional):** bundles the exact two-branch equivalence (for prime `p ≥ 5`,
+`0 < c ≤ 2p`, and `4 ∣ p + c`), exact shift-3 and shift-7
 characterizations, `E_{3,7}(N) = #{p ≤ N prime : k(p) > 7}` for all `N`, concrete half-system
 counts (`2, 8, 32, 16, 512, 2048` and `M({3,7,11}) = 512`), worked examples (`p = 3361, 73,
-1129`), converse counterexample (`p = 17, c = 7`), and the universal Check F4 parity law
-(`mod 168` even bad counts and `(p/7) = -1` odd negative-control plant). -/
+1129`), converse counterexample (`p = 17, c = 7`), and the universal parity laws
+(`mod 168` even bad counts and `(p/7) = -1` odd-parity control lemma). -/
 theorem paper_setup_and_examples :
     (∀ p c : ℕ, p.Prime → 5 ≤ p → 0 < c → c ≤ 2 * p → 4 ∣ p + c →
       (ShiftWorks p c ↔ TypeIIWorks p c ∨ TypeIWorks p c)) ∧

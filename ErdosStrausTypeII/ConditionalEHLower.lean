@@ -32,23 +32,26 @@ textbook sieve citations `LinearSieveUnderEHHyp` and `SelbergDim52Hyp`):
      from our unconditional `MertensAP`.
    - Exact parameter arithmetic `s(δ) = (1 - δ)/(1/2 - δ) = 2 + 2δ/(1 - 2δ) ∈ (2, 4)` and
      `linearSieveF (s δ) ≥ (exp γ / 2) * δ` for `δ ∈ (0, 1/10)`.
-   - Atomic external hypothesis `LinearSieveUnderEHHyp` (Iwaniec 1980 / Opera de Cribro Ch. 11
-     linear sieve lower bound under EH).
+   - Atomic external hypothesis `LinearSieveUnderEHHyp` (linear sieve lower bound motivated by
+     Iwaniec 1980 and Friedlander–Iwaniec, *Opera de Cribro*, under EH).
 3. **Step 3 (combinatorial parity decomposition, singular-series Mertens/Euler-product sums,
    + atomic `SelbergDim52Hyp`)**:
    - Unconditional `0`-or-`2` bad-factor theorem (`survivor_badCount_zero_or_two`) and survivor
      decomposition (`survivors_card_le_k7_add_twoBad`).
-   - Exact `(r, q₁, q₂)` parameterization of `ehTwoBadM3` and `ehTwoBadM7`.
+   - `(r, q₁, q₂)` factorization followed by one-sided double-sum covering bounds for
+     `ehTwoBadM3` and `ehTwoBadM7` (`ehTwoBadM3_card_le_double_sum`, `ehTwoBadM7_card_le_double_sum`).
    - Unconditional singular-series submultiplicativity `singularSeries (r * q₁) ≤ singularSeries r * 2^(5/2)`.
    - Unconditional interval Mertens sum `∑_{z ≤ q₁ ≤ √N} 1/q₁ ≤ 5 δ` (from `mertens_second_interval_primes`).
    - Unconditional Euler product bound `∑_{r ≤ N^(2δ), good} S(r)/r ≤ C_r (δ log N)^(1/2)`
      (from `mertens_second_ap`).
    - Atomic external hypothesis `SelbergDim52Hyp` (Selberg's dim-5/2 upper-bound sieve on `q₂ ≤ Y`).
-4. **Step 4 (100% unconditional `δ`-optimization & Two-Sided Order)**:
-   - **Proposition 4 (`proposition_eh_lower_bound_k7`)**: choosing `δ = min(1/20, (c₁/(2c₂))^2)`,
-     `#{p ≤ N prime : k(p) > 7} ≥ c₀ N (log N)^(-2)` for all large `N`.
-   - **Two-Sided Corollary (`eh_two_sided_k7`)**: combined with unconditional `corollary_k_gt_7`,
-     `#{p ≤ N prime : k(p) > 7} ≍ N (log N)^(-2)`.
+4. **Step 4 (`δ`-optimization introducing no additional assumptions; conditional lower bound & Two-Sided Order)**:
+   - **Proposition 4 (`proposition_eh_lower_bound_k7`)**: assuming both `LinearSieveUnderEHHyp`
+     and `SelbergDim52Hyp`, choosing `δ = min(1/20, (c₁/(2c₂))^2)` introduces no further
+     assumptions and yields `#{p ≤ N prime : k(p) > 7} ≥ c₀ N (log N)^(-2)` for all large `N`.
+   - **Two-Sided Corollary (`eh_two_sided_k7`)**: combining this conditional lower bound (which
+     still requires both `LinearSieveUnderEHHyp` and `SelbergDim52Hyp`) with the unconditional
+     upper bound `corollary_k_gt_7` gives `#{p ≤ N prime : k(p) > 7} ≍ N (log N)^(-2)`.
 -/
 
 @[expose] public section

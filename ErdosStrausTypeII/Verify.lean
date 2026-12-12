@@ -10,9 +10,9 @@ public import ErdosStrausTypeII
 /-!
 # Draft 2 Axiom Verification Audit for `ErdosStrausTypeII`
 
-Prints the Lean 4 kernel axioms used by 100% of public theorems and lemmas in
-`ErdosStrausTypeII` plus the 5 Draft 2 alignment bundles in `ErdosStrausTypeII.PaperDraft2`
-(`151/151` audited declarations). A clean audit must show ONLY Lean's standard axioms
+Prints the Lean 4 kernel axioms used by the 152 explicitly listed public theorems and lemmas in
+`ErdosStrausTypeII` (including `HalfSystem.ext` and the 5 alignment bundles in
+`ErdosStrausTypeII.PaperDraft2`; `152/152` audited declarations). A clean audit must show ONLY Lean's standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
 `Lean.trustCompiler`, or any custom axiom.
 -/
@@ -175,7 +175,7 @@ Prints the Lean 4 kernel axioms used by 100% of public theorems and lemmas in
 #print axioms ErdosStrausTypeII.proposition_eh_lower_bound_k7
 #print axioms ErdosStrausTypeII.eh_two_sided_k7
 
--- Draft 2 Headline Alignment Bundles (5 decls)
+-- Headline Alignment Bundles & HalfSystem.ext (6 decls)
 #print axioms ErdosStrausTypeII.paper_lem1_involution
 #print axioms ErdosStrausTypeII.paper_thm2_main
 #print axioms ErdosStrausTypeII.paper_cor3_leastShift_tail

@@ -13,7 +13,7 @@ import Mathlib.Tactic
 # Sanity and Definition Calibration Suite for `ErdosStrausTypeII`
 
 Calibrates every non-exempt public definition in `Challenge.lean` affirmatively
-and negatively, proves exact non-vacuity witnesses for every unconditional
+and negatively, proves exact hypothesis-satisfiability witnesses for every unconditional
 quantified theorem, and proves sorry-free conditional iff receipts for the four
 theorems conditional on the open problem `LinearSieveUnderEHHyp` (with
 `SelbergDim52Hyp` registered as an external literature hypothesis).
@@ -396,7 +396,7 @@ theorem eh_two_sided_k7_cond :
   ⟨fun ⟨h1, h2, _⟩ hf => hf ⟨h1, h2⟩,
    fun hnn => let ⟨h1, h2⟩ := Classical.not_not.mp hnn; ⟨h1, h2, trivial⟩⟩
 
-/-! ## 3. Non-Vacuity Witnesses for All Unconditional Quantified Theorems -/
+/-! ## 3. Hypothesis-Satisfiability Witnesses for All Unconditional Quantified Theorems -/
 
 private theorem not_typeIIWorks_73_3 : ¬ TypeIIWorks 73 3 := by
   rintro ⟨_, _, d1, d2, hd1, hd2, _, hdvd, h3⟩

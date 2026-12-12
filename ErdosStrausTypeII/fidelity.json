@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "ErdosStrausTypeII",
-  "sources_sha256": "97e2a61ad1f90b2d8abb12ec936a15ce3f5449f2bccb12b064d20d8d0e41cac5",
+  "sources_sha256": "4b3ecc7e344e4aaff3d0c419dd3fdd2af767c8b43225c3ca093acf00ca2b6088",
   "external_hypotheses": [
     {
       "name": "ErdosStrausTypeII.SelbergDim52Hyp",
@@ -12,21 +12,21 @@
   "open_problems": [
     {
       "lean_def": "ErdosStrausTypeII.NoLinearSieveUnderEH",
-      "source_quote": "Whether the Elliott–Halberstam linear lower-bound sieve hypothesis `LinearSieveUnderEHHyp` fails (equivalently, whether for every $0 < \\delta < 1/10$ there is $N_0$ such that for all $N \\ge N_0$, with $z = N^{1/2 - \\delta}$ and $s = (1 - \\delta)/(1/2 - \\delta)$, $(1/32)(N/\\log N)\\,\\text{ehSieveProduct}(z)\\,\\text{linearSieveF}(s) \\le |\\text{ehSurvivors}(N, z)|$; because this relies on the unproved Elliott–Halberstam conjecture, `NoLinearSieveUnderEH` is an open problem).",
+      "source_quote": "Whether `LinearSieveUnderEHHyp` fails, i.e., the negation of the statement that for every $0 < \\delta < 1/10$ there exists $N_0$ such that for all $N \\ge N_0$, with $z = N^{1/2 - \\delta}$ and $s = (1 - \\delta)/(1/2 - \\delta)$, $(1/32)(N/\\log N)\\,\\text{ehSieveProduct}(z)\\,\\text{linearSieveF}(s) \\le |\\text{ehSurvivors}(N, z)|$ (equivalently, there exists $0 < \\delta < 1/10$ for which that lower bound fails for arbitrarily large $N$). In the companion paper, `LinearSieveUnderEHHyp` is motivated as a level-$N^{1-\\delta}$ linear lower-bound sieve input implied under the unproved Elliott–Halberstam conjecture; whether `LinearSieveUnderEHHyp` holds (and hence whether its negation `NoLinearSieveUnderEH` is false) remains open.",
       "lean_statement_sha256": "b88d189da7db23c542f5318b6e673b061b13c2503b810be266c76284f12ea798",
-      "open_citation": "Open: equivalent to a linear lower-bound sieve at level N^(1-delta) for the shifted primes, which needs the unproved Elliott-Halberstam conjecture on primes in arithmetic progressions (Bombieri-Vinogradov gives only level 1/2)."
+      "open_citation": "Open: negation of the specialized linear lower-bound sieve hypothesis LinearSieveUnderEHHyp at level N^(1-delta) for the shifted primes. Unconditionally, Bombieri–Vinogradov reaches level 1/2 rather than 1 - delta, whereas the unproved Elliott–Halberstam conjecture is the standard conjectural hypothesis from which such level-(1 - delta) linear-sieve lower bounds are derived (no converse necessity implication from LinearSieveUnderEHHyp back to Elliott–Halberstam is claimed or formalized)."
     },
     {
       "lean_def": "ErdosStrausTypeII.NoLinearSieveAndSelberg",
-      "source_quote": "Whether the conjunction of the Elliott–Halberstam linear sieve hypothesis `LinearSieveUnderEHHyp` and the dimension-$5/2$ Selberg upper-bound sieve `SelbergDim52Hyp` (proved unconditionally in Halberstam–Richert 1974, Theorem 5.7) fails (mathematically equivalent to `NoLinearSieveUnderEH`, an open problem).",
+      "source_quote": "Whether the conjunction `LinearSieveUnderEHHyp ∧ SelbergDim52Hyp` fails, i.e., $\\neg(\\text{LinearSieveUnderEHHyp} \\land \\text{SelbergDim52Hyp})$, where `LinearSieveUnderEHHyp` is the specialized linear lower-bound sieve hypothesis above (motivated as an input implied under the unproved Elliott–Halberstam conjecture) and `SelbergDim52Hyp` is the dimension-$5/2$ Selberg upper-bound sieve estimate; since the truth of `LinearSieveUnderEHHyp` is open, whether this conjunction fails remains open.",
       "lean_statement_sha256": "5b151436956a056551a025c4dd7ee18a104964a9f130a3f6895f755abfd1b526",
-      "open_citation": "Open: equivalent to a linear lower-bound sieve at level N^(1-delta) for the shifted primes, which needs the unproved Elliott-Halberstam conjecture on primes in arithmetic progressions (Bombieri-Vinogradov gives only level 1/2)."
+      "open_citation": "Open: negation of the conjunction LinearSieveUnderEHHyp ∧ SelbergDim52Hyp. Unconditionally, Bombieri–Vinogradov reaches level 1/2 rather than 1 - delta, whereas the unproved Elliott–Halberstam conjecture is the standard conjectural hypothesis motivating LinearSieveUnderEHHyp (no converse necessity implication back to Elliott–Halberstam is claimed or formalized)."
     }
   ],
   "claims": [
     {
       "claim_id": "C1",
-      "informal_statement": "For every $c \\equiv 3 \\pmod 4$, $2 \\mid \\varphi(c)$, $-a \\neq a$ in $(\\mathbb{Z}/c\\mathbb{Z})^\\times$, every half-system $S$ of $c$ satisfies $|S| = |S^c| = \\varphi(c)/2$, and $|\\text{HalfSystem}(c)| = 2^{\\varphi(c)/2}$; moreover, for every prime $p \\equiv 1 \\pmod 4$ and $c \\equiv 3 \\pmod 4$ with $c < p$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$, every prime factor $q$ of $\\text{shiftDenom}(p, c)$ lies in `primeFactorResidues p c`, and if $\\neg \\text{TypeIIWorks}(p, c)$ then `primeFactorResidues p c` contains no opposite pair $\\{a, -a\\}$ and is contained in some half-system $S$.",
+      "informal_statement": "For every positive integer $c \\equiv 3 \\pmod 4$, $2 \\mid \\varphi(c)$, $-a \\neq a$ in $(\\mathbb{Z}/c\\mathbb{Z})^\\times$, every half-system $S$ of $c$ satisfies $|S| = |S^c| = \\varphi(c)/2$, and $|\\text{HalfSystem}(c)| = 2^{\\varphi(c)/2}$; moreover, for every prime $p \\equiv 1 \\pmod 4$ and positive integer $c \\equiv 3 \\pmod 4$ with $c < p$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$, every prime factor $q$ of $\\text{shiftDenom}(p, c)$ lies in `primeFactorResidues p c`, and if $\\neg \\text{TypeIIWorks}(p, c)$ then `primeFactorResidues p c` contains no opposite pair $\\{a, -a\\}$ and is contained in some half-system $S$.",
       "lean_theorem": "ErdosStrausTypeII.paper_lem1_involution",
       "lean_statement_sha256": "bc14a228f6d248ab17e0404bd829ea81ba6db5c1ddfff57672589632a43eb9af",
       "fidelity": "exact",
@@ -35,7 +35,7 @@
     },
     {
       "claim_id": "C2",
-      "informal_statement": "For every nonempty finite set $C$ of integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that for all $N \\ge 3$, $\\text{typeIIFailCount}(C, N) \\le K \\cdot N \\cdot (\\log N)^{-(1 + |C|/2)}$.",
+      "informal_statement": "For every nonempty finite set $C$ of positive integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that for all $N \\ge 3$, $\\text{typeIIFailCount}(C, N) \\le K \\cdot N \\cdot (\\log N)^{-(1 + |C|/2)}$.",
       "lean_theorem": "ErdosStrausTypeII.paper_thm2_main",
       "lean_statement_sha256": "1b0c2c3e17b2dfa4acc248fc7653f0939491f23191a7d9ebcbc41c2f7e87afe3",
       "fidelity": "exact",
@@ -65,7 +65,7 @@
     },
     {
       "claim_id": "C5",
-      "informal_statement": "Unified bundle of the two-branch shift equivalence (`ShiftWorks p c ↔ TypeIIWorks p c ∨ TypeIWorks p c`), the exact characterization of `leastShift p > 7`, the equality `typeIIFailCount {3, 7} N = leastShiftGtCount 7 N`, the half-system counts for $c \\in \\{3, 7, 11, 15, 19, 23\\}$ and $\\{3, 7, 11\\}$, the worked prime examples $p = 3361, 73, 1129$, the converse counterexample $(p, c) = (17, 7)$, and the parity laws for `badCountM3` and `badCountM7`.",
+      "informal_statement": "Unified bundle of the two-branch shift equivalence (`ShiftWorks p c ↔ TypeIIWorks p c ∨ TypeIWorks p c` for prime $p \\ge 5$, $0 < c \\le 2p$, and $4 \\mid p + c$), the exact characterization of `leastShift p > 7`, the equality `typeIIFailCount {3, 7} N = leastShiftGtCount 7 N`, the half-system counts for $c \\in \\{3, 7, 11, 15, 19, 23\\}$ and $\\{3, 7, 11\\}$, the worked prime examples $p = 3361, 73, 1129$, the converse counterexample $(p, c) = (17, 7)$, and the parity laws for `badCountM3` and `badCountM7`.",
       "lean_theorem": "ErdosStrausTypeII.paper_setup_and_examples",
       "lean_statement_sha256": "bc815984f1f6fbe3b0ebe1c21afc014f1cf7cf4eb5a6e6d25a9f5553226affe6",
       "fidelity": "exact",
@@ -254,7 +254,7 @@
     },
     {
       "claim_id": "C26",
-      "informal_statement": "For prime $p \\equiv 1 \\pmod 4$ and $c \\equiv 3 \\pmod 4$ with $c < p$ and $\\neg \\text{TypeIIWorks}(p, c)$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$ and `primeFactorResidues p c` is negation-free.",
+      "informal_statement": "For prime $p \\equiv 1 \\pmod 4$ and positive integer $c \\equiv 3 \\pmod 4$ with $c < p$ and $\\neg \\text{TypeIIWorks}(p, c)$, $\\gcd(\\text{shiftDenom}(p, c), c) = 1$ and `primeFactorResidues p c` is negation-free.",
       "lean_theorem": "ErdosStrausTypeII.lemma_involution",
       "lean_statement_sha256": "b75f45fbed0ed024e2e65cb72830690228015d71346b641c7f0d659de36c3988",
       "fidelity": "exact",
@@ -281,7 +281,7 @@
     },
     {
       "claim_id": "C29",
-      "informal_statement": "For every finite set $C$ with $c \\equiv 3 \\pmod 4$ for all $c \\in C$, $|\\text{HalfSystemTuple}(C)| = \\prod_{c \\in C} 2^{\\varphi(c)/2}$.",
+      "informal_statement": "For every finite set $C$ of positive integers with $c \\equiv 3 \\pmod 4$ for all $c \\in C$, $|\\text{HalfSystemTuple}(C)| = \\prod_{c \\in C} 2^{\\varphi(c)/2}$.",
       "lean_theorem": "ErdosStrausTypeII.card_halfSystemTuple",
       "lean_statement_sha256": "3fb6e29b8d5144576f3d498548e3bc522522131c93fd203b48cc8a91240dd51f",
       "fidelity": "exact",
@@ -299,7 +299,7 @@
     },
     {
       "claim_id": "C31",
-      "informal_statement": "For any $a : \\mathbb{N} \\to \\mathbb{C}$ and $N, Q \\ge 1$, $\\sum_{1 \\le q \\le Q} \\sum_{\\gcd(r,q)=1} |\\text{expPoly}(a, N, r/q)|^2 \\le (Q^2 + \\pi N) \\sum_{1 \\le n \\le N} |a_n|^2$.",
+      "informal_statement": "For any $a : \\mathbb{N} \\to \\mathbb{C}$ and $N, Q \\ge 1$, $\\sum_{1 \\le q \\le Q} \\sum_{0 \\le r < q,\\, \\gcd(r,q)=1} |\\text{expPoly}(a, N, r/q)|^2 \\le (Q^2 + \\pi N) \\sum_{1 \\le n \\le N} |a_n|^2$.",
       "lean_theorem": "ErdosStrausTypeII.analytic_large_sieve_gallagher",
       "lean_statement_sha256": "2e7ba38f9dd2d27d787c2879a5fdd1c1ac377cec7693ac4049937c161cfad4da",
       "fidelity": "exact",
@@ -362,7 +362,7 @@
     },
     {
       "claim_id": "C38",
-      "informal_statement": "For every nonempty finite set $C$ of integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that $\\text{typeIIFailCount}(C, N) \\le K N (\\log N)^{-(1 + |C|/2)}$ for all $N \\ge 3$.",
+      "informal_statement": "For every nonempty finite set $C$ of positive integers $c \\equiv 3 \\pmod 4$, there exists $K > 0$ such that $\\text{typeIIFailCount}(C, N) \\le K N (\\log N)^{-(1 + |C|/2)}$ for all $N \\ge 3$.",
       "lean_theorem": "ErdosStrausTypeII.theorem_main_typeII_upper_bound",
       "lean_statement_sha256": "b75ea1f1bdb432850268089825e77d47aad11b342951d5ba85433edf3d8fabef",
       "fidelity": "exact",

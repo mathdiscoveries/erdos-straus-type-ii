@@ -22,8 +22,8 @@ Formalizes Section 3.1 and Steps 1–2 of Section 3.2 of
    `{a, -a}`, with exact cardinality `|S| = φ(c)/2`, complement cardinality `|Sᶜ| = φ(c)/2`,
    and exact count `Fintype.card (HalfSystem c) = 2 ^ (φ(c)/2)`.
 3. **Lemma 1 (`lemma_involution`, `lemma_involution_halfSystem`)**: if shift `c ≡ 3 (mod 4)`
-   fails Type II at prime `p ≡ 1 (mod 4)` with `p > c`, then `T_c(p)` contains no inverse pair
-   `{a, -a}` modulo `c` and lies in at least one half system `S_c`.
+   fails Type II at prime `p ≡ 1 (mod 4)` with `p > c`, then `T_c(p)` contains no additive
+   inverse pair (opposite residues) `{a, -a}` modulo `c` and lies in at least one half system `S_c`.
 4. **Step 1 (`typeIIFailCount_le_sqrt_add_sum_halfSystems`)**: union-bound decomposition of
    `E_C(N)` into primes `≤ Q` plus the `M(C) = ∏_{c ∈ C} 2^(φ(c)/2)` half-system sets `A(S)`.
 5. **Step 2 (`forbiddenResidues`, `mem_sieveSet_not_mem_forbidden`, `card_forbiddenResidues`,
@@ -213,8 +213,9 @@ theorem lemma_involution {p c : ℕ} [NeZero c] (hp : p.Prime) (hp4 : p % 4 = 1)
     simp
   exact hfail ⟨hc_pos, h4, q₁, q₂, hq₁p.pos, hq₂p.pos, hcop_q, hmul_dvd, hc_dvd⟩
 
-/-- Extension lemma: any inverse-free subset `T ⊆ (ZMod c)ˣ` (for odd `c ≥ 3`) is contained
-in at least one half system `S : HalfSystem c`. -/
+/-- Extension lemma: any subset `T ⊆ (ZMod c)ˣ` (for odd `c ≥ 3`) containing no additive
+inverse pair (opposite residues) `{a, -a}` is contained in at least one half system
+`S : HalfSystem c`. -/
 theorem exists_halfSystem_superset {c : ℕ} [NeZero c] (hodd : c % 2 = 1) (hc3 : 3 ≤ c)
     (T : Finset (ZMod c)ˣ) (hfree : ∀ a ∈ T, -a ∉ T) :
     ∃ S : HalfSystem c, T ⊆ S.carrier := by

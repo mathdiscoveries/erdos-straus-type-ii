@@ -3,34 +3,84 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "ErdosStrausTypeII/ConditionalEHLower.lean",
+      "source_sha256": "4d787d8ba116edad2e829cef2139729aa8483dfabce1a3e38136608aa025d421",
+      "source_lines": 1893,
+      "reader_sha256": "4d787d8ba116edad2e829cef2139729aa8483dfabce1a3e38136608aa025d421",
+      "reader_lines": 1893,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5657901f82bf5ca29b51924cf9dbb9f3c5d4045ab51b43ec58e08b37502c284e",
+      "dossier_code_sha256": "931ea2db44d2c07ed25fafb610953cd2108d14bfeba28f8981cacd1722434abd"
+    },
+    {
+      "path": "ErdosStrausTypeII/InvolutionLemma.lean",
+      "source_sha256": "7e9de4fcbf15995ba60e264a31e56888b77730634b00b577ada0676f0dfc7e2a",
+      "source_lines": 503,
+      "reader_sha256": "7e9de4fcbf15995ba60e264a31e56888b77730634b00b577ada0676f0dfc7e2a",
+      "reader_lines": 503,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2ac9d38e306ab00ab1624a6ec7e40feef710f766e5ea6898f4544a6ced4678aa",
+      "dossier_code_sha256": "869b08250d45938768beb72a57531fa0ae6a830927f7186f552b64d780e5c87e"
+    },
+    {
+      "path": "ErdosStrausTypeII/PaperDraft2.lean",
+      "source_sha256": "46e2ef9cc22339ca71b6e00518daad9b078a5aed976af60805c5404cdcf99f66",
+      "source_lines": 172,
+      "reader_sha256": "46e2ef9cc22339ca71b6e00518daad9b078a5aed976af60805c5404cdcf99f66",
+      "reader_lines": 172,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "855a35817a26d0052aea747a681db679b789ee74197574e206da406801068e19",
+      "dossier_code_sha256": "a904e409ce9a25a3beb205b1f6d9361531433e38e7747a7386e366e0bcdd3d61"
+    },
+    {
+      "path": "ErdosStrausTypeII/Sanity.lean",
+      "source_sha256": "1a1a0c09cad45cc47560e0ff7d3aa74d452b6850af4365f0e33d1245cb6fe7d1",
+      "source_lines": 577,
+      "reader_sha256": "1a1a0c09cad45cc47560e0ff7d3aa74d452b6850af4365f0e33d1245cb6fe7d1",
+      "reader_lines": 577,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "61d311ace6dc353254d3db411fcb4aaf5b075ad18dd39faa1790ef09fabcd530",
+      "dossier_code_sha256": "5ee4ca15240516f35bb87a8f4a6aff2d09d14f0d09986cbf475ee47630e643ea"
+    },
+    {
+      "path": "ErdosStrausTypeII/VerifyDraft2.lean",
+      "source_sha256": "d692814622566d3606f1eeb0af84a5807c1570eefe3373e900ad88831efc4df4",
+      "source_lines": 184,
+      "reader_sha256": "d692814622566d3606f1eeb0af84a5807c1570eefe3373e900ad88831efc4df4",
+      "reader_lines": 184,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "27d40cd6e5cbca0691cf9e9876a0541dd36eab98503de91de39c3e9fe7be9836",
+      "dossier_code_sha256": "8f2f70ef44041188f47b5918323321f28fa2d46008a5a9f6b40b715cd3369d4c"
+    },
+    {
       "path": "ErdosStrausTypeII/fidelity.json",
-      "source_sha256": "168e60e079fbec3eec478851a560fc3b34ae77d17a10a97802223918145af063",
+      "source_sha256": "3df775969229b5b6ed0b921095b3ffa8a852815ef539f36ca2c4b997e29b6d7e",
       "source_lines": 1309,
-      "reader_sha256": "855ebdc22ca2fe8fb4ae4623e980f8b04a36012a37a99427fb6c0cff0b982af4",
+      "reader_sha256": "4b8c3e3c8703c3e6f057e59a7774e1471d2d79632e7f2bab009da86b7ec74d1b",
       "reader_lines": 1229,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ErdosStrausTypeII/receipt.json",
-      "source_sha256": "1f2dd33add5567746687612183d60e248ae47869b2aaae3fd0236a76e073b0d9",
-      "source_lines": 6282,
-      "reader_sha256": "67e1329dfb15bad9ec5cc7ebfee1f376bbc42e41972e8ab2744697f7c46842bf",
-      "reader_lines": 6260,
+      "source_sha256": "97e30d67cac1bb9719565fb5c0cc18074c632786dbe67e820395c8623173d523",
+      "source_lines": 6304,
+      "reader_sha256": "db995d8d0d4b67b6e0ad7ae599d06d87688bade94d8ac98a7752e0e8afc5ddd3",
+      "reader_lines": 6256,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "586ee8454d7a177314534e229d511687229b0097cb01adc75e418c93b083f5e1",
+      "source_sha256": "8d62e72ad3a35db8d38b87cd7673f73087f144e38103b482c4a98a70177f9d17",
       "source_lines": 39,
-      "reader_sha256": "c7ddd7d80d4467a29e5cf604e4cf8357d3dfff160200bd1126a684fec8b9d115",
+      "reader_sha256": "0010dfd55da6dcb0f12e154aa8b133831cc9d4d47d990a94fcd1e7c682c3c7c5",
       "reader_lines": 41,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "02e8f293c0ce234811a9c657fee30d1c2364f16d150de21ed7b53781349231e8",
+      "source_sha256": "0b3927cf4cd85b405a7b27321047c7a2672d3dbc985707138c16fdaf0f1be785",
       "source_lines": 474,
-      "reader_sha256": "0561f4a622be590246b44ce2632776d26482ee7a258088837cd82b7175550199",
+      "reader_sha256": "f42a34daf11cb4a7c1dcd3039b240ddd8861762d9203422e42666dc7f6c8e7c1",
       "reader_lines": 474,
       "summary": "standalone reader metadata export"
     }
