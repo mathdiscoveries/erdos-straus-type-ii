@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
       "path": "ErdosStrausTypeII/ConditionalEHLower.lean",
@@ -10,7 +10,169 @@
       "reader_lines": 1893,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "5657901f82bf5ca29b51924cf9dbb9f3c5d4045ab51b43ec58e08b37502c284e",
-      "dossier_code_sha256": "931ea2db44d2c07ed25fafb610953cd2108d14bfeba28f8981cacd1722434abd"
+      "dossier_code_sha256": "cea02a737cb12894cc2595a2511297f8e656f1ca6a6d44eed68993b9447d12dc",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "mod_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          428,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "mod_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          694,
+          false,
+          "decl_doc"
+        ],
+        [
+          779,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          815,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          990,
+          false,
+          "decl_doc"
+        ],
+        [
+          1080,
+          false,
+          "decl_doc"
+        ],
+        [
+          1198,
+          false,
+          "decl_doc"
+        ],
+        [
+          1281,
+          false,
+          "decl_doc"
+        ],
+        [
+          1378,
+          false,
+          "decl_doc"
+        ],
+        [
+          1476,
+          false,
+          "decl_doc"
+        ],
+        [
+          1662,
+          false,
+          "mod_doc"
+        ],
+        [
+          1662,
+          false,
+          "decl_doc"
+        ],
+        [
+          1725,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "ErdosStrausTypeII/InvolutionLemma.lean",
@@ -20,7 +182,154 @@
       "reader_lines": 503,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "2ac9d38e306ab00ab1624a6ec7e40feef710f766e5ea6898f4544a6ced4678aa",
-      "dossier_code_sha256": "869b08250d45938768beb72a57531fa0ae6a830927f7186f552b64d780e5c87e"
+      "dossier_code_sha256": "f044ce9d80da783636ebd31757fac3e92791761996bbc3e1c3a939cc4b9af884",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "mod_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "ErdosStrausTypeII/PaperDraft2.lean",
@@ -30,7 +339,39 @@
       "reader_lines": 173,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "855a35817a26d0052aea747a681db679b789ee74197574e206da406801068e19",
-      "dossier_code_sha256": "a904e409ce9a25a3beb205b1f6d9361531433e38e7747a7386e366e0bcdd3d61"
+      "dossier_code_sha256": "0136addcf6ff4efb6443c651ddeba7e73fd4d9115d348c8f61d867d9ef8929e6",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "ErdosStrausTypeII/Sanity.lean",
@@ -40,7 +381,29 @@
       "reader_lines": 577,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "61d311ace6dc353254d3db411fcb4aaf5b075ad18dd39faa1790ef09fabcd530",
-      "dossier_code_sha256": "5ee4ca15240516f35bb87a8f4a6aff2d09d14f0d09986cbf475ee47630e643ea"
+      "dossier_code_sha256": "1e64f210a43d588fe6b2b17b542f1dfb0cd8dacf2f077042f0a5c5045591d165",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "mod_doc"
+        ],
+        [
+          310,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "ErdosStrausTypeII/VerifyDraft2.lean",
@@ -50,7 +413,14 @@
       "reader_lines": 184,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "27d40cd6e5cbca0691cf9e9876a0541dd36eab98503de91de39c3e9fe7be9836",
-      "dossier_code_sha256": "8f2f70ef44041188f47b5918323321f28fa2d46008a5a9f6b40b715cd3369d4c"
+      "dossier_code_sha256": "2bfabc2519318db8538e24097d0e74b356fd4530a29d09637645b812afbf2b47",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "ErdosStrausTypeII/fidelity.json",
@@ -80,7 +450,7 @@
       "path": "formalization.yaml",
       "source_sha256": "c75b64f9f8591a233e0a72e48e6023d0e3e054dd93e5bf8e0e434cfb827eb815",
       "source_lines": 479,
-      "reader_sha256": "482e9ee174269d8eadd44f40722dbf6dc799003882af9f3fffc7f781965cda94",
+      "reader_sha256": "2bb6232f26951ba37d440da90443cf424875b453f32a1d15eabaa573ba369e55",
       "reader_lines": 479,
       "summary": "standalone reader metadata export"
     }
