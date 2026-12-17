@@ -194,8 +194,9 @@ status:
     whereas the Sanity iff witnesses (paper_prop4_eh_lower_cond,
     proposition_eh_lower_bound_k7_cond, eh_two_sided_k7_cond) bind the full two-input
     premise (LinearSieveUnderEHHyp ∧ SelbergDim52Hyp) to ¬ NoLinearSieveAndSelberg.
-    sorry_count does not count the intentional Palomar Comparator sorry placeholders in
-    Challenge.lean, against which Comparator checks Solution.lean. Conjecture 5 remains open.
+    sorry_count does not count the intentional specification-file sorry placeholders in
+    Challenge.lean (locally checked against Solution.lean for statement equality; official
+    Palomar Comparator verification is pending). Conjecture 5 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
